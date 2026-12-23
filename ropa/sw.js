@@ -1,5 +1,5 @@
 // Red primero; si no hay conexión, la última copia guardada.
-const CACHE = 'ropa-2';
+const CACHE = 'ropa-3';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/barlow-latin-400-normal.woff2',
   'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-semi-condensed-latin-700-normal.woff2'];
 self.addEventListener('install', e => {
