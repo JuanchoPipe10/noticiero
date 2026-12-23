@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <title>Lavar mi ropa</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Toca qué vas a lavar y mira programa, temperatura, jabón y secadora. Funciona sin conexión.">
+<meta name="description" content="Toca qué vas a lavar, mira programa y jabón, mide el tiempo y guarda tus últimas lavadas. Funciona sin conexión.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1b4fd8">
 <meta name="apple-mobile-web-app-title" content="Lavar ropa">
@@ -20,7 +20,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--azul);color:#fff;font:400 17px/1.4 Barlow,system-ui,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,b.g{font-family:"Barlow Semi Condensed",Barlow,sans-serif;font-weight:700;margin:0;line-height:1.05}
-main{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 14px calc(14px + env(safe-area-inset-bottom,0px))}
+main{min-height:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(78px + env(safe-area-inset-bottom,0px))}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #res{background:#f7f9ff;color:var(--tinta);border-radius:22px;padding:14px;flex:1;display:flex;flex-direction:column;gap:12px}
 #cab{display:grid;grid-template-columns:minmax(0,1fr) 116px;align-items:center;gap:10px;flex:1}
@@ -39,7 +39,25 @@ button[aria-pressed=true]{background:var(--tinta);color:#fff;box-shadow:inset 0 
 #carga button{min-height:76px;font-size:18px;display:grid;place-items:center;align-content:center;gap:6px}
 #carga i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px #8e9dc6}
 #extra button{background:#ffffff26;color:#fff}#extra button[data-on=true]{background:var(--hot);color:#210700}
-#ver{background:var(--hot);color:#210700;font-size:20px;min-height:64px;width:100%}
+main[hidden]{display:none}
+.acc{display:grid;grid-template-columns:1fr 2fr;gap:9px}.acc button{min-height:62px;font-size:19px}.hot{background:var(--hot)!important;color:#210700!important}
+nav{position:fixed;inset:auto 0 0;background:var(--tinta);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));z-index:2}
+nav button{flex:1;max-width:170px;min-height:52px;background:none;color:var(--luz);border-radius:12px}nav button[aria-current=page]{background:#fff;color:var(--tinta)}
+main h2{font-size:29px;margin-top:6px}main h3{font:700 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;margin:10px 0 0}
+.car{background:#f7f9ff;color:var(--tinta);border-radius:18px;padding:14px;display:grid;gap:10px}
+.car p,.lin p{margin:0}.car b{font:700 23px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}.car .t{font:700 44px/1 "Barlow Semi Condensed",Barlow,sans-serif;font-variant-numeric:tabular-nums}
+.car small,.lin small{font-size:15px;color:#46568a;display:block}.car .bs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.car button{background:var(--luz)}
+.barra{height:8px;border-radius:4px;background:#c9d4ef}.barra div{height:100%;border-radius:4px;background:var(--hot)}
+.lin{background:#ffffff1f;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.lin small{color:var(--luz)}.lin button{min-height:46px;padding:8px 12px;font-size:16px}
+.vacio{color:var(--luz);margin:0}
+#mins{display:grid;grid-template-columns:72px 1fr 72px;align-items:center;text-align:center;margin-bottom:12px}#mins b{font:700 76px/1 "Barlow Semi Condensed",Barlow,sans-serif}#mins button{font-size:28px;min-height:72px}
+.cuatro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+#fin{text-align:center;margin:0 0 12px;font-size:18px}#ok{width:100%;min-height:68px;font-size:21px}
+#preg{background:#f7f9ff;color:var(--tinta);border-radius:22px;padding:18px;flex:1;display:grid;place-items:center;align-content:center;gap:14px;text-align:center;min-height:240px}
+#preg svg{width:150px;height:150px}#preg b{font:700 30px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}#preg p{margin:0;font-size:18px}
+#resp{display:grid;gap:9px}#resp button{min-height:64px;font-size:19px}#resp .bien{background:#bff0cf;color:#06351a}#resp .mal{background:#ffc9bd;color:#4a0f00}
+#aviso2{position:fixed;left:14px;right:14px;top:calc(10px + env(safe-area-inset-top,0px));max-width:492px;margin:auto;background:#fff;color:var(--tinta);border-radius:14px;padding:8px 8px 8px 14px;display:flex;justify-content:space-between;align-items:center;z-index:3;box-shadow:0 6px 24px #0006}#aviso2[hidden]{display:none}#aviso2 button{min-height:46px;background:var(--luz)}
+textarea{width:100%;min-height:96px;font:16px/1.4 Barlow,sans-serif;border-radius:12px;border:0;padding:10px;color:var(--tinta);background:#fff}
 dialog{border:0;padding:18px 14px calc(18px + env(safe-area-inset-bottom,0px));margin:auto auto 0;width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;border-radius:24px 24px 0 0;background:var(--azul);color:#fff}
 dialog::backdrop{background:#060d28b0}
 dialog h2{font-size:27px;margin-bottom:12px}
@@ -51,7 +69,7 @@ dialog .listo{width:100%;margin-top:14px;background:var(--hot);color:#210700;fon
 #pie{font-size:14px;color:var(--luz);margin:14px 0 0}#pie a{color:#fff}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<main>
+<main id="v-lavar">
 <h1>Lavar mi ropa</h1>
 <section id="res" aria-live="polite">
 <div id="cab"><div><b class="g" id="temp"></b><b class="g" id="prog"></b><span id="vueltas"></span></div>
@@ -62,8 +80,14 @@ dialog .listo{width:100%;margin-top:14px;background:var(--hot);color:#210700;fon
 </section>
 <div class="tres" id="carga"></div>
 <div class="tres" id="extra"><button type="button" id="ab-mancha">Mancha</button><button type="button" id="ab-eti">Etiqueta</button><button type="button" id="ab-jabon">Jabón</button></div>
-<button type="button" id="ver">Paso a paso</button>
+<div class="acc"><button type="button" id="ver">Pasos</button><button type="button" class="hot" data-a="iniciar">Empezar lavada</button></div>
 </main>
+<main id="v-mias" hidden><h2>Mis lavadas</h2><div id="lista" style="display:grid;gap:10px"></div></main>
+<main id="v-aprender" hidden><h2>Aprender a lavar</h2><section id="preg" aria-live="polite"></section><div id="resp"></div><button type="button" class="hot" id="otraP" data-a="otra">Siguiente</button></main>
+<nav aria-label="Secciones"><button type="button" data-t="lavar" aria-current="page">Lavar</button><button type="button" data-t="mias" id="t-mias">Mis lavadas</button><button type="button" data-t="aprender">Aprender</button></nav>
+<div id="aviso2" role="status" hidden><span id="msg"></span><button type="button" data-a="deshacer">Deshacer</button></div>
+<dialog id="d-min" aria-labelledby="t5"><h2 id="t5"></h2><div id="mins"><button type="button" data-a="menos" aria-label="Cinco minutos menos">−</button><div><b id="m"></b><br>minutos</div><button type="button" data-a="mas" aria-label="Cinco minutos más">+</button></div><div class="cuatro" id="pre"></div><p id="fin"></p><button type="button" class="hot" id="ok" data-a="ok">Empezar</button><button type="button" id="luego" data-a="luego" style="width:100%;margin-top:9px">Dejarla para después</button></dialog>
+<dialog id="d-copia" aria-labelledby="t6"><h2 id="t6">Copia de mis lavadas</h2><textarea id="txt" aria-label="Copia del historial"></textarea><p id="cmsg" role="status"></p><div class="dos"><button type="button" data-a="pegar">Recuperar</button><button type="button" class="hot" data-a="copiar">Copiar</button></div></dialog>
 <dialog id="d-otra" aria-labelledby="t1"><h2 id="t1">¿Qué es?</h2><div class="tres" id="otra"></div></dialog>
 <dialog id="d-mancha" aria-labelledby="t2"><h2 id="t2">¿Tiene mancha?</h2><div class="tres" id="mancha"></div><button type="button" class="listo">Listo</button></dialog>
 <dialog id="d-eti" aria-labelledby="t3"><h2 id="t3">Toca lo que veas</h2><div class="tres sim" id="eti"></div><button type="button" class="listo">Listo</button></dialog>
@@ -201,4 +225,108 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
  else if(b.id==='sig'){if(n<pasos.length-1){n++;paso()}else $('d-pasos').close()}});
 pinta();
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
+
+// ---- Mis lavadas. Estados: pendiente, lavando, secando, colgada, hecha
+const EST=['pendiente','lavando','secando','colgada','hecha'];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const num=(x,a,b)=>typeof x==='number'&&isFinite(x)&&x>=a&&x<=b;
+const limpia=a=>(Array.isArray(a)?a:[]).filter(l=>l&&typeof l==='object'&&TODAS[l.carga]&&EST.includes(l.estado)&&num(l.id,1,9e15)&&num(l.cre,0,9e15)&&(!['lavando','secando'].includes(l.estado)||num(l.fin,0,9e15)&&num(l.min,1,600))).map(l=>({id:l.id,cre:l.cre,carga:l.carga,estado:l.estado,prog:String(l.prog||'').slice(0,30),t:num(l.t,0,95)?l.t:30,jab:String(l.jab||'').slice(0,40),sec:['si','no','mira'].includes(l.sec)?l.sec:'mira',min:num(l.min,1,600)?l.min:0,ml:num(l.ml,1,600)?l.ml:0,ms:num(l.ms,1,600)?l.ms:0,fin:num(l.fin,0,9e15)?l.fin:0,mancha:!!l.mancha,quedo:l.quedo==='bien'||l.quedo==='mancha'?l.quedo:''}));
+let L=[],antes=null,modo=null,mi=60,son=null,toast=0;
+try{L=limpia(JSON.parse(localStorage.getItem('lavadas1')))}catch{}
+const guarda=()=>{try{localStorage.setItem('lavadas1',JSON.stringify(L))}catch{avisa('No se pudo guardar en este celular',false)}};
+const hora=x=>new Date(x).toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit',hour12:false});
+const dias=x=>{const d=new Date(x),h=new Date();d.setHours(0,0,0,0);h.setHours(0,0,0,0);return Math.round((h-d)/864e5)};
+const hace=x=>{const d=dias(x);return d<=0?'hoy':d===1?'ayer':'hace '+d+' días'};
+const dura=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
+const queda=f=>{const z=Math.max(0,Math.ceil((f-Date.now())/1000));return Math.floor(z/60)+':'+String(z%60).padStart(2,'0')};
+// Usa el último tiempo que anotaste para ese programa
+const suele=(p,k)=>[...L].sort((a,b)=>b.cre-a.cre).find(l=>l.prog===p&&l[k])?.[k]||(k==='ml'?60:45);
+const avisa=(t,des=true)=>{$('msg').textContent=t;$('aviso2').hidden=false;$('aviso2').lastElementChild.hidden=!des;clearTimeout(toast);toast=setTimeout(()=>$('aviso2').hidden=true,6000)};
+const cambia=(f,t)=>{antes=JSON.stringify(L);f();guarda();lista();if(t)avisa(t)};
+const nombre=l=>TODAS[l.carga][0];
+const bot=(a,l,t,c='')=>`<button type="button" class="${c}" data-a="${a}" data-id="${l.id}">${t}</button>`;
+function lista(){
+ const act=L.filter(l=>['lavando','secando','colgada'].includes(l.estado)),pen=L.filter(l=>l.estado==='pendiente'),he=L.filter(l=>l.estado==='hecha').sort((a,b)=>b.cre-a.cre),ya=Date.now();
+ let o='';
+ for(const l of act){const fin=l.estado==='colgada'||l.fin<=ya;
+  o+=`<article class="car"><div><b>${nombre(l)}</b><small>${esc(l.prog)} ${l.t}°, ${esc(l.jab)}</small></div>`+
+  (l.estado==='colgada'?`<p>Colgada desde ${hace(l.fin)} a las ${hora(l.fin)}</p><div class="bs">${bot('hecha',l,'Ya está seca','hot')}</div>`
+  :fin?`<p class="t">Lista</p>${l.mancha?'<p>Mira la mancha antes de secar con calor.</p>':''}<div class="bs">${l.estado==='lavando'?(l.sec==='no'?'':bot('secar',l,'A la secadora'))+bot('colgar',l,'Colgarla','hot'):bot('secar',l,'Más tiempo')+bot('hecha',l,'Ya está seca','hot')}</div>`
+  :`<p class="t" data-fin="${l.fin}">${queda(l.fin)}</p><div class="barra"><div data-b="${l.id}" style="width:${Math.min(100,100-(l.fin-ya)/l.min/600)}%"></div></div><small>${l.estado==='lavando'?'Lavando':'Secando'}. Pon una alarma a las ${hora(l.fin)}: esta app no suena con el celular bloqueado.</small><div class="bs">${bot('ajusta',l,'Cambiar tiempo')}${bot('yafin',l,'Ya terminó')}</div>`)+'</article>'}
+ if(pen.length){let w=0,d=0,j=0;for(const l of pen){const a=suele(l.prog,'ml'),b=l.sec==='no'?0:suele(l.prog,'ms');w+=a;d=Math.max(d,w)+b;j=Math.max(j,a+b)}
+  o+=`<h3>Por lavar</h3>`+(pen.length>1?`<p class="vacio">Más o menos: ${dura(j)} si las pones a la vez, ${dura(d)} una tras otra.</p>`:'')+pen.map(l=>`<div class="lin"><p>${nombre(l)}<small>${esc(l.prog)} ${l.t}°, ${esc(l.jab)}</small></p><span>${bot('quita',l,'Quitar')} ${bot('arranca',l,'Empezar','hot')}</span></div>`).join('')}
+ if(he.length){const v=new Map;for(const l of he)if(!v.has(l.carga))v.set(l.carga,l);
+  o+=`<h3>Última vez</h3><div class="lin" style="display:block">${[...v.values()].reverse().map(l=>`<p>${nombre(l)}: ${hace(l.cre)}</p>`).join('')}</div><h3>Historial</h3>`+he.slice(0,60).map(l=>`<div class="lin"><p>${nombre(l)}, ${hace(l.cre)}<small>${esc(l.prog)} ${l.t}°, ${esc(l.jab)}${l.ml?', '+dura(l.ml):''}${l.ms?' + '+dura(l.ms)+' secadora':''}${l.quedo==='mancha'?', quedó mancha':''}</small></p><span>${bot('mancha',l,l.quedo==='mancha'?'Ya salió':'Quedó mancha')} ${bot('quita',l,'Quitar')}</span></div>`).join('')}
+ if(!o)o='<p class="vacio">Aquí verás el tiempo de cada máquina y tus últimas lavadas.</p><button type="button" class="hot" data-t="lavar">Elegir qué lavar</button>';
+ $('lista').innerHTML=o+'<button type="button" data-a="copia" style="background:none;color:#fff;text-decoration:underline">Guardar una copia</button>';
+ $('t-mias').textContent=act.length?`Mis lavadas (${act.length})`:'Mis lavadas';
+}
+const pita=()=>{try{for(const d of[0,.35,.7]){const o=son.createOscillator(),g=son.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(son.destination);o.start(son.currentTime+d);o.stop(son.currentTime+d+.2)}}catch{}};
+const listas=()=>L.filter(l=>['lavando','secando'].includes(l.estado)&&l.fin<=Date.now()).length;
+let prev=listas();
+setInterval(()=>{const k=listas();if(k!==prev){if(k>prev){pita();avisa('Terminó una máquina',false)}prev=k;lista();return}
+ for(const e of document.querySelectorAll('[data-fin]'))e.textContent=queda(+e.dataset.fin);
+ for(const e of document.querySelectorAll('[data-b]')){const l=L.find(x=>x.id==e.dataset.b);if(l)e.style.width=Math.min(100,100-(l.fin-Date.now())/l.min/600)+'%'}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){prev=listas();lista()}});
+const pm=()=>{$('m').textContent=mi;$('fin').textContent='Termina a las '+hora(Date.now()+mi*6e4)};
+const abre=(tipo,l)=>{modo={tipo,id:l?.id};const seca=tipo==='secar'||tipo==='ajusta'&&l.estado==='secando';
+ mi=tipo==='ajusta'?Math.max(5,Math.ceil((l.fin-Date.now())/3e5)*5):suele(l?l.prog:actual().prog,seca?'ms':'ml');
+ $('t5').textContent=tipo==='ajusta'?'¿Cuánto falta?':seca?'¿Cuánto en la secadora?':'¿Cuánto dice la máquina?';
+ $('pre').innerHTML=(seca?[15,30,45,60]:[30,45,60,90]).map(x=>`<button type="button" data-a="pre" data-m="${x}">${x}</button>`).join('');
+ $('ok').textContent=tipo==='ajusta'?'Guardar':'Empezar';$('luego').hidden=tipo!=='iniciar';pm();if(!$('d-min').open)$('d-min').showModal()};
+const actual=()=>{const[,color,tela]=TODAS[s.carga];const r=calcular({color,tela,eti:s.eti,jabon:s.jabon,mancha:s.mancha.filter(x=>x!=='sucia'),sucia:s.mancha.includes('sucia')});return{carga:s.carga,prog:r.prog,t:r.t,jab:r.jabon,sec:r.sec,mancha:s.mancha.some(x=>x!=='sucia')}};
+const nueva=x=>({id:Math.max(Date.now(),...L.map(l=>l.id+1)),cre:Date.now(),min:0,ml:0,ms:0,fin:0,quedo:'',...actual(),...x});
+const ir=t=>{for(const k of['lavar','mias','aprender'])$('v-'+k).hidden=k!==t;for(const b of document.querySelectorAll('nav [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(t==='mias')lista();scrollTo(0,0)};
+
+// ---- Aprender: primero responde, después la explicación
+const Q=[['wash-hand','¿Qué significa?','Lavar a mano',['Usar guantes','No tocar mojada'],'También sirve el programa Handwäsche, si la máquina lo tiene.'],
+['raya1','¿Qué pide la raya de abajo?','Lavado suave',['Lavar dos veces','Secar acostada'],'Una raya: Pflegeleicht, media máquina.'],
+['raya2','¿Y dos rayas?','Lavado muy suave',['Agua muy caliente','Doble jabón'],'Usa Feinwäsche o Wolle, con poca ropa.'],
+['wash-normal-40','¿Qué significa el 40?','40 grados como máximo',['40 minutos','40 grados como mínimo'],'Puedes lavar con menos, nunca con más.'],
+['wash-do-not','¿Qué haces con esta prenda?','No lavarla con agua',['Lavarla en frío','Lavarla sin jabón'],'Mira si permite tintorería.'],
+['dry-tumble-normal-low','¿Puede ir a la secadora?','Sí, con calor bajo',['No','Sí, con calor alto'],'Un punto es calor bajo. Dos puntos, normal.'],
+['dry-tumble-do-not','¿Y esta?','No va a la secadora',['Solo diez minutos','Sí, al revés'],'Cuélgala. El calor puede encogerla.'],
+['dry-flat','¿Cómo se seca?','Acostada',['Colgada','En la secadora'],'Así la lana no se estira.'],
+['bleach-do-not','¿Qué prohíbe?','El blanqueador',['La plancha','La secadora'],'Bleichmittel es blanqueador en alemán.'],
+['iron-low','¿Cómo la planchas?','Con poco calor',['Con mucho calor','No se plancha'],'Un punto: hasta 110 grados.'],
+['','Baumwolle en la máquina es…','Algodón',['Lana','Delicado'],'Es el programa para ropa normal y resistente.'],
+['','Pflegeleicht es para…','Sintéticos y mezclas',['Toallas','Lana'],'Llénala solo hasta la mitad.'],
+['','Schleudern significa…','Centrifugar',['Enjuagar','Secar con calor'],'Más vueltas dejan la ropa menos mojada.'],
+['','¿Para qué es Priva Black?','Ropa oscura',['Ropa blanca','Manchas de grasa'],'Ayuda a cuidar el color oscuro.'],
+['','¿Cuánta ropa cabe en Baumwolle?','Casi llena, con un palmo libre',['Hasta el tope','Un cuarto'],'La ropa necesita espacio para moverse.'],
+['','Mancha de vómito: ¿primer paso?','Quitar restos y agua fría',['Agua muy caliente','Secadora'],'El calor puede fijar la mancha.'],
+['','La mancha sigue al salir. ¿Qué haces?','Tratarla y lavar otra vez',['Secarla con calor','Plancharla'],'Primero que salga, después la secadora.'],
+['','¿Más jabón lava mejor?','No, usa la dosis del envase',['Sí, siempre','Sí, con agua fría'],'De más solo gasta y contamina.'],
+['','¿Cómo metes la ropa oscura?','Al revés',['Mojada','Doblada'],'Lo de afuera se roza menos.']];
+let orden=[],q=0;const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let sabe=new Set;try{const g=JSON.parse(localStorage.getItem('sabe1'));if(Array.isArray(g))sabe=new Set(g.filter(x=>Number.isInteger(x)&&x>=0&&x<Q.length))}catch{}
+const pregunta=()=>{if(!orden.length){orden=mez(Q.map((_,i)=>i).filter(i=>!sabe.has(i)));if(!orden.length)orden=mez(Q.map((_,i)=>i))}q=orden.pop();const[im,p,b,m]=Q[q];
+ $('preg').innerHTML=(im?SIM[im]:'')+`<b>${p}</b><p>Ya sabes ${sabe.size} de ${Q.length}</p>`;$('resp').innerHTML=mez([b,...m]).map(x=>`<button type="button" data-a="resp">${x}</button>`).join('');$('otraP').hidden=true};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const{a,t,id,m}=b.dataset;if(t){ir(t);return}if(!a)return;
+ const l=id&&L.find(x=>x.id==id);
+ if(id&&!l)return;
+ if(['ok','secar','arranca','iniciar'].includes(a))try{son??=new AudioContext;son.resume()}catch{}
+ if(a==='iniciar')abre('iniciar');
+ else if(a==='arranca'||a==='secar'||a==='ajusta')abre(a,l);
+ else if(a==='mas'||a==='menos'){mi=Math.min(300,Math.max(5,mi+(a==='mas'?5:-5)));pm()}
+ else if(a==='pre'){mi=+m;pm()}
+ else if(a==='ok'){const f=Date.now()+mi*6e4,x=L.find(y=>y.id===modo.id);
+  cambia(()=>{if(modo.tipo==='iniciar')L.push(nueva({estado:'lavando',fin:f,min:mi,ml:mi}));
+   else if(modo.tipo==='arranca')Object.assign(x,{estado:'lavando',cre:Date.now(),fin:f,min:mi,ml:mi});
+   else if(modo.tipo==='secar')Object.assign(x,{ms:x.estado==='secando'?x.ms+mi:mi,estado:'secando',fin:f,min:mi});
+   else{const k=x.estado==='lavando'?'ml':'ms',ini=x.fin-x.min*6e4,tot=Math.min(600,Math.max(1,Math.round((f-ini)/6e4)));x[k]=Math.min(600,Math.max(1,x[k]-x.min+tot));x.min=tot;x.fin=f}});
+  prev=listas();$('d-min').close();ir('mias')}
+ else if(a==='luego'){cambia(()=>L.push(nueva({estado:'pendiente'})),'Guardada en Por lavar');$('d-min').close()}
+ else if(a==='yafin'){cambia(()=>{const k=l.estado==='lavando'?'ml':'ms',real=Math.max(1,Math.round((Date.now()-(l.fin-l.min*6e4))/6e4));if(real>=10)l[k]=Math.max(1,l[k]-l.min+real);l.fin=Date.now()});prev=listas()}
+ else if(a==='colgar')cambia(()=>{l.estado='colgada';l.fin=Date.now()},'Colgada');
+ else if(a==='hecha')cambia(()=>{l.estado='hecha'},'Lavada terminada');
+ else if(a==='mancha')cambia(()=>{l.quedo=l.quedo==='mancha'?'bien':'mancha'});
+ else if(a==='quita')cambia(()=>{L=L.filter(x=>x!==l)},'Quitada');
+ else if(a==='deshacer'){if(antes){L=limpia(JSON.parse(antes));antes=null;guarda();prev=listas();lista()}$('aviso2').hidden=true}
+ else if(a==='copia'){$('txt').value=JSON.stringify(L);$('cmsg').textContent='Cópiala y pégala en tus notas. Para recuperarla, pégala aquí.';$('d-copia').showModal()}
+ else if(a==='copiar')navigator.clipboard?.writeText($('txt').value).then(()=>$('cmsg').textContent='Copiada.',()=>{$('txt').select();$('cmsg').textContent='Mantén pulsado el texto y toca Copiar.'});
+ else if(a==='pegar'){let g;try{g=JSON.parse($('txt').value)}catch{}const n=limpia(g),tiene=new Set(L.map(x=>x.id)),f=n.filter(x=>!tiene.has(x.id));if(!Array.isArray(g))$('cmsg').textContent='Ese texto no es una copia válida.';else{cambia(()=>L.push(...f));prev=listas();$('cmsg').textContent=f.length?'Recuperadas: '+f.length:'Ya las tenías todas.'}}
+ else if(a==='resp'){if(!$('otraP').hidden)return;const ok=b.textContent===Q[q][2];for(const x of $('resp').children)if(x.textContent===Q[q][2])x.className='bien';if(!ok)b.className='mal';ok?sabe.add(q):sabe.delete(q);try{localStorage.setItem('sabe1',JSON.stringify([...sabe]))}catch{}$('preg').lastElementChild.textContent=(ok?'¡Bien! ':'Casi. ')+Q[q][4];$('otraP').hidden=false}
+ else if(a==='otra')pregunta()});
+lista();pregunta();navigator.storage?.persist?.().catch(()=>{});
 }</script></body></html>
