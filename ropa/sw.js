@@ -1,5 +1,5 @@
 // Red primero; si no hay conexión, la última copia guardada.
-const CACHE = 'ropa-1';
+const CACHE = 'ropa-2';
 const FILES = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'fonts/barlow-latin-400-normal.woff2',
   'fonts/barlow-latin-600-normal.woff2', 'fonts/barlow-semi-condensed-latin-700-normal.woff2'];
 self.addEventListener('install', e => {
@@ -12,7 +12,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(res => {
+  e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy))); }
     return res;
   }).catch(async () => (await caches.match(e.request, { ignoreSearch: true })) || Response.error()));
