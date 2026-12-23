@@ -29,6 +29,7 @@ p{margin:0}
 button{font:600 16px/1.2 Barlow,sans-serif;min-height:52px;border:2px solid transparent;border-radius:12px;background:var(--card);color:var(--ink);padding:9px 8px;cursor:pointer;touch-action:manipulation}
 button[aria-pressed=true]{background:var(--pick);color:var(--pickink);border-color:var(--hot)}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#color,#tela{grid-template-columns:repeat(2,minmax(0,1fr))}@media(min-width:600px){#color,#tela{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .sim button{display:grid;justify-items:center;align-content:start;gap:4px;font-size:14px}
 .sim svg{width:46px;height:46px}
 .nota{color:var(--soft);font-size:15px;margin:0 0 10px}
@@ -67,6 +68,7 @@ footer{color:var(--soft);font-size:14px}footer a{color:#fff}
 <div class="grupos">
 <section><h2>¿Qué color?</h2><div class="fila" id="color"></div></section>
 <section><h2>¿Qué tela?</h2><p class="nota">Si hay mezcla, toca la más delicada.</p><div class="fila" id="tela"></div></section>
+<section><h2>¿Tiene manchas?</h2><div class="fila" id="mancha"></div></section>
 <section><h2>¿Qué dice la etiqueta?</h2><p class="nota">Toca cada símbolo que veas en alguna prenda. Manda el más delicado.</p>
 <div class="fila sim" id="eti"></div></section>
 <section><h2>¿Qué jabón tienes?</h2><p class="nota">El nombre está en el envase.</p><div class="fila" id="jabon"></div></section>
@@ -75,7 +77,7 @@ footer{color:var(--soft);font-size:14px}footer a{color:#fff}
 <button id="limpiar" type="button">Empezar otra lavada</button>
 <details><summary>Otros símbolos de la etiqueta</summary><dl id="otros"></dl></details>
 </div>
-<footer>Símbolos: <a href="https://github.com/kobo-labs-open-source/care-label-symbols">care-label-symbols</a>, Kobo Labs, <a href="LICENSE-simbolos.txt">licencia MIT</a>. Consejos de carga y temperatura: <a href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/waesche-waschen-waschmittel">Umweltbundesamt</a>. El centrifugado es orientativo. La etiqueta siempre manda.</footer>
+<footer>Símbolos: <a href="https://github.com/kobo-labs-open-source/care-label-symbols">care-label-symbols</a>, Kobo Labs, <a href="LICENSE-simbolos.txt">licencia MIT</a>. Consejos de carga y temperatura: <a href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/waesche-waschen-waschmittel">Umweltbundesamt</a>. Manchas: <a href="https://www.miele.de/c/flecken-abc-4462.htm">Miele</a>. Chaquetas: <a href="https://www.rossmann.de/de/haushalt/ratgeber/waschen/daunenjacke-waschen">Rossmann</a>. El centrifugado es orientativo. La etiqueta siempre manda.</footer>
 </main>
 <div id="barra" role="status"><b id="b1"></b><span id="b2"></span></div>
 <script>
@@ -109,15 +111,17 @@ const SIM={
 const PROG=['Baumwolle','Pflegeleicht','Feinwäsche','Wolle'];
 const LLENO=['Llénala dejando libre un palmo arriba.','Llénala solo hasta la mitad.','Llena solo una cuarta parte.','Llena solo una quinta parte.'];
 const JAB={color:'Colorwaschmittel',negro:'jabón para ropa negra (Schwarz)',polvo:'Vollwaschmittel en polvo',liquido:'Vollwaschmittel líquido',fino:'Feinwaschmittel',lana:'Wollwaschmittel'};
+// La barra (rey) es para tratar manchas antes; nunca va en el cajón
 function calcular(s){
   const e=new Set(s.eti),av=[];
-  let nivel={algodon:0,toallas:0,jeans:0,deporte:1,delicada:2,lana:3}[s.tela];
+  let nivel={algodon:0,sabanas:0,toallas:0,jeans:0,deporte:1,chaqueta:2,delicada:2,lana:3}[s.tela];
   if(e.has('b1'))nivel=Math.max(nivel,1);
   if(e.has('b2'))nivel=Math.max(nivel,2);
   if(e.has('mano'))nivel=3;
   let t=s.color==='blanca'?40:30;
-  if(s.sucia)t=s.color==='blanca'||s.tela==='toallas'?60:40;
-  else if(s.tela==='toallas')t=60;
+  const casa=s.tela==='toallas'||s.tela==='sabanas';
+  if(s.sucia)t=s.color==='blanca'||casa?60:40;
+  else if(casa)t=60;
   if(nivel>=2)t=30;
   const topes=['30','40','60'].filter(x=>e.has(x)).map(Number);
   if(topes.length)t=Math.min(t,...topes);else t=Math.min(t,s.color==='blanca'&&nivel<2?40:30);
@@ -126,47 +130,57 @@ function calcular(s){
   let orden=s.tela==='lana'?['lana','fino']:nivel===3?['fino','lana','color','negro','liquido']:nivel===2?['fino','color','negro','liquido']:
     s.color==='blanca'?['polvo','liquido','color','fino']:s.color==='negra'?['negro','color','fino','liquido']:['color','fino','liquido'];
   if(e.has('nocloro'))orden=orden.filter(x=>x!=='polvo');
+  const jab=s.jabon.filter(x=>x!=='rey'),man=s.mancha||[];
   const j=orden.find(x=>s.jabon.includes(x))||null;
   // Para ropa negra, el de color también sirve y se encuentra en cualquier tienda
   const busca=orden[0]==='negro'?'color':orden[0];
   if(e.has('no'))av.push('Hay una prenda que no se puede lavar con agua (tina con X). Sácala.');
   if(e.has('mano'))av.push('Lávala a mano, o en máquina solo si tiene programa Handwäsche.');
-  if(s.jabon.length&&!j)av.push(s.tela==='lana'?'Ese jabón puede dañar la lana. Déjala para cuando tengas Wollwaschmittel.':(s.color==='blanca'&&nivel<2?'La etiqueta pide un jabón sin blanqueador. Busca ':'Ese jabón no es el mejor para esta ropa. Busca ')+JAB[busca]+'.');
+  if(jab.length&&!j)av.push(s.tela==='lana'?'Ese jabón puede dañar la lana. Déjala para cuando tengas Wollwaschmittel.':(s.color==='blanca'&&nivel<2?'La etiqueta pide un jabón sin blanqueador. Busca ':'Ese jabón no es el mejor para esta ropa. Busca ')+JAB[busca]+'.');
   const prog=e.has('mano')?'Handwäsche':PROG[nivel];
   const p=[];
-  p.push(s.color==='blanca'?'Mete solo ropa blanca. Vacía los bolsillos y cierra las cremalleras.':s.color==='negra'?'Junta solo ropa negra y oscura. Dale la vuelta (lo de adentro hacia afuera) y vacía los bolsillos.':'Deja fuera lo blanco y lo negro. Si algo rojo es nuevo, lávalo aparte. Vacía los bolsillos.');
-  p.push(LLENO[nivel]);
+  p.push(s.tela==='chaqueta'?'Lava la chaqueta sola, al revés, con las cremalleras cerradas y los bolsillos vacíos. Si es de cuero, no la laves en casa.':s.color==='blanca'?'Mete solo ropa blanca. Vacía los bolsillos y cierra las cremalleras.':s.color==='clara'?'Junta solo ropa clara: beige, gris claro, colores pastel. Vacía los bolsillos.':s.color==='negra'?'Junta solo ropa negra y oscura. Dale la vuelta (lo de adentro hacia afuera) y vacía los bolsillos.':'Deja fuera lo blanco y lo negro. Si algo rojo es nuevo, lávalo aparte. Vacía los bolsillos.');
+  if(man.length){
+    const sua=s.tela==='lana'||s.tela==='delicada',con=sua?'una gota de Feinwaschmittel o Wollwaschmittel':s.jabon.includes('rey')?'la barra de jabón Rey':'una gota de jabón de platos (Spülmittel)';
+    if(man.includes('vomito'))p.unshift('Vómito o comida: quita los restos y enjuaga con agua fría por el revés de la tela. Usa guantes y lava esas prendas aparte.');
+    if(man.includes('grasa'))p.unshift('Grasa: seca con papel de cocina, sin frotar.');
+    p.splice(man.length,0,'Humedece la mancha, pásale '+con+(sua?' con el dedo, sin frotar':' y frota suave')+'. Espera 10 minutos y enjuaga. Prueba antes en una parte que no se vea.');
+  }
+  if(s.tela!=='chaqueta')p.push(s.tela==='sabanas'?'Cierra la funda del edredón para que no se trague lo demás. '+LLENO[nivel]:LLENO[nivel]);
   p.push((j?'Pon '+JAB[j]:'Usa '+JAB[busca])+' en el cajón, en el compartimento II. La cantidad está en la tabla del envase: '+(s.sucia?'«stark verschmutzt»':'«normal verschmutzt»')+'. Sin suavizante.');
   p.push('Gira la rueda a '+prog+', '+t+' °C y '+v+' vueltas (U/min). Pulsa Start.');
   const seca=!e.has('nosec')&&nivel<2&&(e.has('sec1')||e.has('sec2'));
   let q;
+  if(man.length)p.push('Mira la mancha antes de secar. Si sigue ahí, repite el tratamiento y lava otra vez: el calor de la secadora o la plancha puede fijarla.');
   if(e.has('plano')||nivel===3)q='Sécala acostada sobre una toalla, lejos del radiador.';
+  else if(s.tela==='chaqueta')q=!e.has('nosec')&&(e.has('sec1')||e.has('sec2'))?'Secadora en temperatura baja con dos pelotas de tenis limpias. Párala a ratos y sacude el relleno.':'Cuélgala bien abierta y sacúdela a ratos. Si tiene relleno puede tardar de uno a tres días.';
   else if(seca)q='Puede ir a la secadora (Trockner), en '+(e.has('sec1')?'temperatura baja (Schonend)':'temperatura normal')+'.';
   else q='Sácala apenas termine, sacúdela y cuélgala con espacio entre prendas. Sin secadora.';
   p.push(q);
-  if(s.prisa)p.push(nivel<2?'Para que seque antes: al terminar, repite solo el centrifugado (Schleudern). Enrolla cada prenda en una toalla seca y aprieta. No la empaques húmeda.':'Para que seque antes: enróllala en una toalla seca y aprieta sin retorcer. No la empaques húmeda.');
+  if(s.prisa)p.push(s.tela==='chaqueta'?'Para mañana es arriesgado: una chaqueta con relleno quizá no seque. Si solo tiene una mancha, límpiala a mano en ese punto.':nivel<2?'Para que seque antes: al terminar, repite solo el centrifugado (Schleudern). Enrolla cada prenda en una toalla seca y aprieta. No la empaques húmeda.':'Para que seque antes: enróllala en una toalla seca y aprieta sin retorcer. No la empaques húmeda.');
   return{prog,t,v,jabon:j?JAB[j]:JAB[busca],tiene:!!j,avisos:av,pasos:p,nivel,dial:nivel};
 }
 </script>
 <script type="module">{
 const $=i=>document.getElementById(i);
 const OP={
- color:[['negra','Negra u oscura','#15161c'],['colores','De colores','#e8433f'],['blanca','Blanca','#fff']],
- tela:[['algodon','Algodón normal'],['jeans','Jeans'],['deporte','Deporte o sintética'],['toallas','Toallas y sábanas'],['delicada','Delicada'],['lana','Lana']],
+ color:[['negra','Negra u oscura','#15161c'],['colores','De colores','#e8433f'],['clara','Clara','#f1dfbd'],['blanca','Blanca','#fff']],
+ tela:[['algodon','Algodón normal'],['jeans','Jeans'],['deporte','Deporte o sintética'],['sabanas','Sábanas'],['toallas','Toallas'],['chaqueta','Chaqueta'],['delicada','Delicada'],['lana','Lana']],
  eti:[['30','Hasta 30°','wash-normal-30'],['40','Hasta 40°','wash-normal-40'],['60','Hasta 60°','wash-normal-60'],['b1','Una raya debajo: suave','raya1'],['b2','Dos rayas: muy suave','raya2'],['mano','A mano','wash-hand'],['no','No lavar','wash-do-not'],['nosec','Sin secadora','dry-tumble-do-not'],['sec1','Secadora, un punto','dry-tumble-normal-low'],['sec2','Secadora, dos puntos','dry-tumble-normal-medium'],['plano','Secar acostada','dry-flat'],['nocloro','Sin blanqueador','bleach-do-not']],
- jabon:[['color','Color'],['negro','Black o Schwarz'],['polvo','Voll, en polvo'],['liquido','Voll, líquido'],['fino','Fein'],['lana','Wolle']],
+ jabon:[['color','Color'],['negro','Black o Schwarz'],['polvo','Voll, en polvo'],['liquido','Voll, líquido'],['fino','Fein o Sensitive Fein'],['lana','Wolle'],['rey','Barra de jabón Rey']],
+ mancha:[['grasa','Grasa'],['vomito','Vómito o comida']],
  hoy:[['prisa','La necesito mañana'],['sucia','Está muy sucia']]
 };
 const OTROS=[['iron-low','Plancha, un punto: poco caliente (110°)'],['iron-medium','Plancha, dos puntos: media (150°)'],['iron-high','Plancha, tres puntos: muy caliente (200°)'],['iron-do-not','No planchar'],['dry-line','Colgar para secar'],['dry-drip','Colgar mojada, sin centrifugar'],['bleach-any','Se puede blanquear'],['bleach-non-chlorine','Blanqueador solo sin cloro'],['dryclean-any','Se puede llevar a la tintorería'],['dryclean-do-not','No llevar a la tintorería']];
-const BASE={color:'negra',tela:'algodon',eti:[],jabon:[],prisa:false,sucia:false};
+const BASE={color:'negra',tela:'algodon',eti:[],jabon:[],mancha:[],prisa:false,sucia:false};
 let s={...BASE};
-try{const g=JSON.parse(localStorage.getItem('lavar1'));if(g&&typeof g==='object'){for(const k of['color','tela'])if(OP[k].some(o=>o[0]===g[k]))s[k]=g[k];for(const k of['eti','jabon'])if(Array.isArray(g[k]))s[k]=g[k].filter(x=>OP[k].some(o=>o[0]===x));s.prisa=!!g.prisa;s.sucia=!!g.sucia}}catch{}
+try{const g=JSON.parse(localStorage.getItem('lavar1'));if(g&&typeof g==='object'){for(const k of['color','tela'])if(OP[k].some(o=>o[0]===g[k]))s[k]=g[k];for(const k of['eti','jabon','mancha'])if(Array.isArray(g[k]))s[k]=g[k].filter(x=>OP[k].some(o=>o[0]===x));s.prisa=!!g.prisa;s.sucia=!!g.sucia}}catch{}
 for(const k in OP)$(k).innerHTML=OP[k].map(([v,n,x])=>`<button type="button" id="${k}-${v}" data-k="${k}" data-v="${v}">${k==='color'?`<span class="muestra" style="background:${x}"></span>`:k==='eti'?SIM[x]:''}<span>${n}</span></button>`).join('');
 $('otros').innerHTML=OTROS.map(([i,n])=>`<dt>${SIM[i]}</dt><dd>${n}</dd>`).join('');
 const ANG=[-60,-20,20,60];
 $('dial').innerHTML=`<circle cx="124" cy="92" r="33" fill="#c5d0ea"/><circle cx="124" cy="90" r="30" fill="#fff" stroke="#8e9dc6" stroke-width="2"/><g id="aguja" style="transform-origin:124px 90px"><path d="M124 86V64" stroke="#ff5a36" stroke-width="7" stroke-linecap="round"/></g>`
  +[[70,70,'end'],[104,36,'end'],[142,36,'start'],[166,70,'start']].map(([x,y,a],i)=>`<text id="p${i}" x="${x+(i===0?12:0)}" y="${y}" text-anchor="${a}" font-size="15">${PROG[i]}</text>`).join('');
-const TONOS={negra:['#1d1f29','#343846','#0e0f15','#4a4f61'],colores:['#e8433f','#ffb400','#1aa179','#f27cae'],blanca:['#fff','#e6ecfb','#f6f8ff','#d3dcf2']};
+const TONOS={negra:['#1d1f29','#343846','#0e0f15','#4a4f61'],colores:['#e8433f','#ffb400','#1aa179','#f27cae'],clara:['#f1dfbd','#dcc9ea','#cfe3d4','#f6cfc9'],blanca:['#fff','#e6ecfb','#f6f8ff','#d3dcf2']};
 $('ropa').innerHTML=['M104 300q30-52 74-30t60 82H110z','M170 270q50-46 92-6t30 92H180z','M130 320q46-44 90-12t50 50H130z','M216 322q30-34 72-12v50h-90z'].map(d=>`<path d="${d}"/>`).join('');
 const pinta=()=>{
  for(const b of document.querySelectorAll('[data-k]')){const{k,v}=b.dataset;b.setAttribute('aria-pressed',k==='hoy'?s[v]:Array.isArray(s[k])?s[k].includes(v):s[k]===v)}
