@@ -79,7 +79,7 @@ dialog .listo{width:100%;margin-top:14px;background:var(--hot);color:#210700;fon
 <div class="dato"><div id="secsim"></div><div><b id="sec"></b><span id="sec2"></span></div></div>
 </section>
 <div class="tres" id="carga"></div>
-<div class="tres" id="extra"><button type="button" id="ab-mancha">Mancha</button><button type="button" id="ab-eti">Etiqueta</button><button type="button" id="ab-jabon">Jabón</button></div>
+<div class="tres" id="extra"><button type="button" id="ab-mancha">Mancha</button><button type="button" id="ab-eti">Etiqueta</button><button type="button" id="ab-jabon">Jabón y máquina</button></div>
 <div class="acc"><button type="button" id="ver">Pasos</button><button type="button" class="hot" data-a="iniciar">Empezar lavada</button></div>
 </main>
 <main id="v-mias" hidden><h2>Mis lavadas</h2><div id="lista" style="display:grid;gap:10px"></div></main>
@@ -91,8 +91,8 @@ dialog .listo{width:100%;margin-top:14px;background:var(--hot);color:#210700;fon
 <dialog id="d-otra" aria-labelledby="t1"><h2 id="t1">¿Qué es?</h2><div class="tres" id="otra"></div></dialog>
 <dialog id="d-mancha" aria-labelledby="t2"><h2 id="t2">¿Tiene mancha?</h2><div class="tres" id="mancha"></div><button type="button" class="listo">Listo</button></dialog>
 <dialog id="d-eti" aria-labelledby="t3"><h2 id="t3">Toca lo que veas</h2><div class="tres sim" id="eti"></div><button type="button" class="listo">Listo</button></dialog>
-<dialog id="d-jabon" aria-labelledby="t4"><h2 id="t4">¿Qué jabón tienes?</h2><div class="tres" id="jabon"></div><button type="button" class="listo">Listo</button>
-<p id="pie">Símbolos: <a href="https://github.com/kobo-labs-open-source/care-label-symbols">Kobo Labs</a>, <a href="LICENSE-simbolos.txt">licencia MIT</a>. Consejos: <a href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/waesche-waschen-waschmittel">Umweltbundesamt</a>, <a href="https://www.miele.de/c/flecken-abc-4462.htm">Miele</a> y <a href="https://www.rossmann.de/de/haushalt/ratgeber/waschen/daunenjacke-waschen">Rossmann</a>. El centrifugado es orientativo. La etiqueta siempre manda.</p></dialog>
+<dialog id="d-jabon" aria-labelledby="t4"><h2 id="t4">¿Qué jabón tienes?</h2><div class="tres" id="jabon"></div><h2 style="margin-top:20px">¿En qué máquina?</h2><div class="dos" style="grid-template-columns:1fr 1fr"><button type="button" data-q="1">Las de mi casa</button><button type="button" data-q="0">Otra</button></div><button type="button" class="listo">Listo</button>
+<p id="pie">Símbolos: <a href="https://github.com/kobo-labs-open-source/care-label-symbols">Kobo Labs</a>, <a href="LICENSE-simbolos.txt">licencia MIT</a>. Consejos: <a href="https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/waesche-waschen-waschmittel">Umweltbundesamt</a>, <a href="https://www.miele.de/c/flecken-abc-4462.htm">Miele</a> y <a href="https://www.rossmann.de/de/haushalt/ratgeber/waschen/daunenjacke-waschen">Rossmann</a>. Máquinas: manuales de Electrolux Professional para <a href="https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_PNC%20914535319%20-%20157037391_WE8P_DE.pdf?version=1694321612">WE8P</a> y <a href="https://tools.electroluxprofessional.com/Mirror/Doc/ELS/OM/OM_TE8HP_916098583_DE.pdf?version=1695036373">TE8HP</a>. Los tiempos son aproximados. La etiqueta siempre manda.</p></dialog>
 <dialog id="d-pasos" aria-label="Paso a paso"><div id="puntos"><div></div></div><p id="paso" aria-live="polite"></p><div class="dos"><button type="button" id="ant">Atrás</button><button type="button" id="sig">Siguiente</button></div></dialog>
 <script>
 const SIM={
@@ -126,6 +126,8 @@ const PROG=['Baumwolle','Pflegeleicht','Feinwäsche','Wolle'];
 const LLENO=['Llénala dejando libre un palmo arriba.','Llénala solo hasta la mitad.','Llena solo una cuarta parte.','Llena solo una quinta parte.'];
 const JAB={color:'Colorwaschmittel',negro:'Priva Black',polvo:'Vollwaschmittel en polvo',liquido:'Vollwaschmittel líquido',fino:'Priva Sensitive',lana:'Wollwaschmittel'};
 // La barra (rey) es para tratar manchas antes; nunca va en el cajón
+// Lavadora Electrolux Professional WE8P y secadora TE8HP. Minutos aproximados del manual oficial.
+const MIN={'Feinwäsche30':50,'Feinwäsche40':60,'Normal60':95,'Handwäsche30':55};
 function calcular(s){
   const e=new Set(s.eti),av=[];
   let nivel={algodon:0,sabanas:0,toallas:0,jeans:0,deporte:1,chaqueta:2,delicada:2,lana:3}[s.tela];
@@ -141,6 +143,10 @@ function calcular(s){
   if(topes.length)t=Math.min(t,...topes);else t=Math.min(t,(s.color==='blanca'||casa)&&nivel<2?40:30);
   if(e.has('mano'))t=Math.min(t,30);
   const v=[1200,800,600,400][nivel];
+  if(s.maq&&s.color==='clara'&&nivel===0&&topes.length&&Math.min(...topes)>=40)t=Math.max(t,40);
+  // La WE8P no tiene «Normal 30»: a 30 grados se usa Feinwäsche, con media máquina
+  const m=s.maq?(nivel===3?{p:'Handwäsche',c:'Muy poca, 2 kg',l:'Mete muy poca ropa: 2 kg como máximo.'}:nivel>0||t<40?{p:'Feinwäsche',c:'Media, 4 kg',l:'Llena solo media máquina: 4 kg como máximo.'}:{p:'Normal',c:'Casi llena, 8 kg',l:LLENO[0]}):null;
+  if(m)t=nivel===3||t<40?30:t;
   let orden=s.tela==='lana'?['lana','fino']:nivel===3?['fino','lana','color','negro','liquido']:nivel===2?['fino','color','negro','liquido']:
     s.color==='blanca'?['polvo','liquido','color','fino']:s.color==='negra'?['negro','color','fino','liquido']:['color','fino','liquido'];
   if(e.has('nocloro'))orden=orden.filter(x=>x!=='polvo');
@@ -149,9 +155,9 @@ function calcular(s){
   // Para ropa negra, el de color también sirve y se encuentra en cualquier tienda
   const busca=orden[0]==='negro'?'color':orden[0];
   if(e.has('no'))av.push('Hay una prenda que no se puede lavar con agua (tina con X). Sácala.');
-  if(e.has('mano'))av.push('Lávala a mano, o en máquina solo si tiene programa Handwäsche.');
+  if(e.has('mano'))av.push(m?'La etiqueta pide lavar a mano. Handwäsche sirve si es lana apta para máquina.':'Lávala a mano, o en máquina solo si tiene programa Handwäsche.');
   if(jab.length&&!j)av.push(s.tela==='lana'?'Ese jabón puede dañar la lana. Déjala para cuando tengas Wollwaschmittel.':(s.color==='blanca'&&nivel<2?'La etiqueta pide un jabón sin blanqueador. Busca ':'Ese jabón no es el mejor para esta ropa. Busca ')+JAB[busca]+'.');
-  const prog=e.has('mano')?'Handwäsche':PROG[nivel];
+  const prog=m?m.p:e.has('mano')?'Handwäsche':PROG[nivel];
   const p=[];
   p.push(s.tela==='chaqueta'?'Lava la chaqueta sola, al revés, con las cremalleras cerradas y los bolsillos vacíos. Si es de cuero, no la laves en casa.':s.color==='blanca'?'Mete solo ropa blanca. Vacía los bolsillos y cierra las cremalleras.':s.color==='clara'?'Junta solo ropa clara: beige, gris claro, colores pastel. Vacía los bolsillos.':s.color==='negra'?'Junta solo ropa negra y oscura. Dale la vuelta (lo de adentro hacia afuera) y vacía los bolsillos.':'Deja fuera lo blanco y lo negro. Si algo rojo es nuevo, lávalo aparte. Vacía los bolsillos.');
   if(man.length){
@@ -160,23 +166,25 @@ function calcular(s){
     if(man.includes('grasa'))p.unshift('Grasa: seca con papel de cocina, sin frotar.');
     p.splice(man.length,0,'Humedece la mancha, pásale '+con+(sua?' con el dedo, sin frotar':' y frota suave')+'. Espera 10 minutos y enjuaga. Prueba antes en una parte que no se vea.');
   }
-  if(s.tela!=='chaqueta')p.push(s.tela==='sabanas'?'Cierra la funda del edredón para que no se trague lo demás. '+LLENO[nivel]:LLENO[nivel]);
+  if(s.tela!=='chaqueta')p.push(s.tela==='sabanas'?'Cierra la funda del edredón para que no se trague lo demás. '+(m?m.l:LLENO[nivel]):m?m.l:LLENO[nivel]);
   p.push((j?'Pon '+JAB[j]:'Usa '+JAB[busca])+' en el cajón, en el compartimento II. La cantidad está en la tabla del envase: '+(s.sucia?'«stark verschmutzt»':'«normal verschmutzt»')+'. Sin suavizante.');
-  p.push('Gira la rueda a '+prog+', '+t+' °C y '+v+' vueltas (U/min). Pulsa Start.');
-  const seca=!e.has('nosec')&&nivel<2&&(e.has('sec1')||e.has('sec2'));
+  if(m)p.push('Mira la lengüeta dentro del cajón: abajo si el jabón es líquido, arriba si es polvo. Con líquido no pulses Vorwäsche ni Zeitvorwahl.');
+  p.push(m?'Cierra la puerta y enciende. Gira la rueda a '+prog+(nivel===3?'':' '+t)+' y pulsa ▶.':'Gira la rueda a '+prog+', '+t+' °C y '+v+' vueltas (U/min). Pulsa Start.');
+  const seca=!man.includes('grasa')&&!e.has('nosec')&&nivel<2&&(e.has('sec1')||e.has('sec2'));
   let q;
   if(man.length)p.push('Mira la mancha antes de secar. Si sigue ahí, repite el tratamiento y lava otra vez: el calor de la secadora o la plancha puede fijarla.');
   if(e.has('plano')||nivel===3)q='Sécala acostada sobre una toalla, lejos del radiador.';
-  else if(s.tela==='chaqueta')q=!e.has('nosec')&&(e.has('sec1')||e.has('sec2'))?'Secadora en temperatura baja con dos pelotas de tenis limpias. Párala a ratos y sacude el relleno.':'Cuélgala bien abierta y sacúdela a ratos. Si tiene relleno puede tardar de uno a tres días.';
+  else if(m&&seca)q='Secadora: mira que el filtro de la puerta esté limpio. Gira a '+(e.has('sec1')?'Mix Auto, con 3,5 kg como máximo':'Baumwolle Auto')+'. Pulsa Trocken y ▶. Al terminar, saca el filtro y quítale la pelusa con la mano, sin agua.';
+  else if(s.tela==='chaqueta')q=!man.includes('grasa')&&!e.has('nosec')&&(e.has('sec1')||e.has('sec2'))?'Secadora en temperatura baja con dos pelotas de tenis limpias. Párala a ratos y sacude el relleno.':'Cuélgala bien abierta y sacúdela a ratos. Si tiene relleno puede tardar de uno a tres días.';
   else if(seca)q='Puede ir a la secadora (Trockner), en '+(e.has('sec1')?'temperatura baja (Schonend)':'temperatura normal')+'.';
   else q='Sácala apenas termine, sacúdela y cuélgala con espacio entre prendas. Sin secadora.';
   p.push(q);
   if(s.prisa)p.push(s.tela==='chaqueta'?'Para mañana es arriesgado: una chaqueta con relleno quizá no seque. Si solo tiene una mancha, límpiala a mano en ese punto.':nivel<2?'Para que seque antes: al terminar, repite solo el centrifugado (Schleudern). Enrolla cada prenda en una toalla seca y aprieta. No la empaques húmeda.':'Para que seque antes: enróllala en una toalla seca y aprieta sin retorcer. No la empaques húmeda.');
   // Secadora: 'si', 'no' o 'mira' (depende de la etiqueta)
   const tiene=e.has('sec1')||e.has('sec2');
-  const sec=e.has('nosec')||e.has('plano')||nivel===3||(nivel===2&&!(s.tela==='chaqueta'&&tiene))&&s.tela!=='chaqueta'?'no':tiene?'si':'mira';
+  const sec=man.includes('grasa')||e.has('nosec')||e.has('plano')||nivel===3||(nivel===2&&!(s.tela==='chaqueta'&&tiene))&&s.tela!=='chaqueta'?'no':tiene?'si':'mira';
   const cuanto=s.tela==='chaqueta'?'Sola':['Casi llena','Media','Un cuarto','Muy poca'][nivel];
-  return{sec,calor:e.has('sec1')||s.tela==='chaqueta'?'calor bajo':'calor normal',cuanto,prog,t,v,jabon:j?JAB[j]:JAB[busca],tiene:!!j,avisos:av,pasos:p,nivel,dial:nivel};
+  return{sec,dur:m?MIN[prog+t]||0:0,calor:m?(e.has('sec1')||s.tela==='chaqueta'?'Mix Auto + Trocken':'Baumwolle Auto + Trocken'):e.has('sec1')||s.tela==='chaqueta'?'calor bajo':'calor normal',cuanto:m&&cuanto!=='Sola'?m.c:cuanto,prog,t,v,jabon:j?JAB[j]:JAB[busca],tiene:!!j,avisos:av,pasos:p,nivel,dial:nivel};
 }
 </script>
 <script>{
@@ -189,18 +197,18 @@ eti:[['30','30°','wash-normal-30'],['40','40°','wash-normal-40'],['60','60°',
 jabon:[['negro','Priva Black'],['fino','Priva Sensitive'],['rey','Jabón Rey'],['color','Color'],['liquido','Voll líquido'],['polvo','Voll en polvo'],['lana','Wolle']]};
 const TONO={negra:['#343846','#4a4f61','#23262f'],colores:['#e8433f','#ffb400','#1aa179'],clara:['#f1dfbd','#dcc9ea','#cfe3d4'],blanca:['#fff','#e6ecfb','#d3dcf2']};
 const TODAS={...CARGA,...OTRA};
-let s={carga:'oscura',mancha:[],eti:[],jabon:['negro','fino','rey']},n=0,pasos=[];
-try{const g=JSON.parse(localStorage.getItem('lavar2'));if(g){if(TODAS[g.carga])s.carga=g.carga;for(const k in OP)if(Array.isArray(g[k]))s[k]=g[k].filter(x=>OP[k].some(o=>o[0]===x))}}catch{}
+let s={carga:'oscura',mancha:[],eti:[],jabon:['negro','fino','rey'],maq:true},n=0,pasos=[];
+try{const g=JSON.parse(localStorage.getItem('lavar2'));if(g){if(TODAS[g.carga])s.carga=g.carga;s.maq=g.maq!==false;for(const k in OP)if(Array.isArray(g[k]))s[k]=g[k].filter(x=>OP[k].some(o=>o[0]===x))}}catch{}
 $('carga').innerHTML=Object.entries(CARGA).map(([k,v])=>`<button type="button" data-c="${k}"><i style="background:${v[3]}"></i>${v[0]}</button>`).join('')+'<button type="button" id="ab-otra"><i style="background:linear-gradient(135deg,#e8433f 50%,#ffb400 50%)"></i><span id="otraN">Otra</span></button>';
 $('otra').innerHTML=Object.entries(OTRA).map(([k,v])=>`<button type="button" data-c="${k}">${v[0]}</button>`).join('');
 for(const k in OP)$(k).innerHTML=OP[k].map(([v,t,i])=>`<button type="button" data-k="${k}" data-v="${v}">${i?SIM[i]:''}<span>${t}</span></button>`).join('');
 const pinta=()=>{
- const[,color,tela]=TODAS[s.carga],r=calcular({color,tela,eti:s.eti,jabon:s.jabon,mancha:s.mancha.filter(x=>x!=='sucia'),sucia:s.mancha.includes('sucia')});
+ const[,color,tela]=TODAS[s.carga],r=calcular({maq:s.maq,color,tela,eti:s.eti,jabon:s.jabon,mancha:s.mancha.filter(x=>x!=='sucia'),sucia:s.mancha.includes('sucia')});
  pasos=r.pasos;const man=s.mancha.some(x=>x!=='sucia');
- $('temp').textContent=r.t+'°';$('prog').textContent=r.prog;$('vueltas').textContent=r.v+' vueltas';
+ $('temp').textContent=r.t+'°';$('prog').textContent=r.prog;$('vueltas').textContent=!s.maq?r.v+' vueltas':r.dur?'Unos '+r.dur+' minutos':'El tiempo sale en la pantalla';for(const b of document.querySelectorAll('[data-q]'))b.setAttribute('aria-pressed',(b.dataset.q==='1')===s.maq);
  $('jab').textContent=(r.tiene?'':'Busca ')+r.jabon;$('cuanto').textContent=r.cuanto==='Sola'?'Lávala sola':'Máquina: '+r.cuanto.toLowerCase();
- $('sec').textContent={si:'Secadora: sí',no:'Secadora: no',mira:'Secadora: solo con este símbolo'}[r.sec];
- $('sec2').textContent=man&&r.sec!=='no'?'Primero revisa que salió la mancha':r.sec==='si'?r.calor:r.sec==='no'?(r.nivel===3||s.eti.includes('plano')?'Seca acostada':'Cuélgala'):'Con X, cuélgala';
+ $('sec').textContent={si:'Secadora: sí',no:'Secadora: no',mira:s.maq?'Secadora: mira los puntos':'Secadora: solo con este símbolo'}[r.sec];
+ $('sec2').textContent=s.mancha.includes('grasa')?'La grasa no va a la secadora':man&&r.sec!=='no'?'Primero revisa que salió la mancha':r.sec==='si'?r.calor:r.sec==='no'?(r.nivel===3||s.eti.includes('plano')?'Seca acostada':'Cuélgala'):s.maq?'1 punto: Mix Auto. 2 puntos: Baumwolle Auto. X: cuélgala':'Con X, cuélgala';
  $('secsim').innerHTML=SIM[r.sec==='no'?'dry-tumble-do-not':'dry-tumble-normal-low'];
  $('aviso').textContent=r.avisos.join(' ');
  [...$('ropa').children].forEach((p,i)=>p.setAttribute('fill',TONO[color][i]));
@@ -214,7 +222,7 @@ const pinta=()=>{
 const paso=()=>{$('paso').textContent=pasos[n];$('puntos').firstElementChild.style.width=(n+1)/pasos.length*100+'%';$('ant').textContent=n?'Atrás':'Cerrar';$('sig').textContent=n===pasos.length-1?'Terminé':'Siguiente'};
 document.addEventListener('click',e=>{const b=e.target.closest('button');
  if(e.target.tagName==='DIALOG'){const q=e.target.getBoundingClientRect();if(e.clientY<q.top)e.target.close();return}
- if(!b)return;const{c,k,v}=b.dataset;
+ if(!b)return;const{c,k,v}=b.dataset;if(b.dataset.q){s.maq=b.dataset.q==='1';pinta();return}
  // Otra carga: la etiqueta y la mancha eran de la anterior
  if(c){if(c!==s.carga){s.carga=c;s.eti=[];s.mancha=[]}b.closest('dialog')?.close();pinta()}
  else if(k){s[k]=s[k].includes(v)?s[k].filter(x=>x!==v):[...s[k],v];pinta()}
@@ -240,7 +248,7 @@ const hace=x=>{const d=dias(x);return d<=0?'hoy':d===1?'ayer':'hace '+d+' días'
 const dura=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const queda=f=>{const z=Math.max(0,Math.ceil((f-Date.now())/1000));return Math.floor(z/60)+':'+String(z%60).padStart(2,'0')};
 // Usa el último tiempo que anotaste para ese programa
-const suele=(p,k)=>[...L].sort((a,b)=>b.cre-a.cre).find(l=>l.prog===p&&l[k])?.[k]||(k==='ml'?60:45);
+const suele=(x,k)=>[...L].sort((a,b)=>b.cre-a.cre).find(l=>l.prog===x.prog&&l.t===x.t&&l[k])?.[k]||(k==='ml'?MIN[x.prog+x.t]||(x.prog==='Normal'?75:60):s.maq?90:45);
 const avisa=(t,des=true)=>{$('msg').textContent=t;$('aviso2').hidden=false;$('aviso2').lastElementChild.hidden=!des;clearTimeout(toast);toast=setTimeout(()=>$('aviso2').hidden=true,6000)};
 const cambia=(f,t)=>{antes=JSON.stringify(L);f();guarda();lista();if(t)avisa(t)};
 const nombre=l=>TODAS[l.carga][0];
@@ -253,7 +261,7 @@ function lista(){
   (l.estado==='colgada'?`<p>Colgada desde ${hace(l.fin)} a las ${hora(l.fin)}</p><div class="bs">${bot('hecha',l,'Ya está seca','hot')}</div>`
   :fin?`<p class="t">Lista</p>${l.mancha?'<p>Mira la mancha antes de secar con calor.</p>':''}<div class="bs">${l.estado==='lavando'?(l.sec==='no'?'':bot('secar',l,'A la secadora'))+bot('colgar',l,'Colgarla','hot'):bot('secar',l,'Más tiempo')+bot('hecha',l,'Ya está seca','hot')}</div>`
   :`<p class="t" data-fin="${l.fin}">${queda(l.fin)}</p><div class="barra"><div data-b="${l.id}" style="width:${Math.min(100,100-(l.fin-ya)/l.min/600)}%"></div></div><small>${l.estado==='lavando'?'Lavando':'Secando'}. Pon una alarma a las ${hora(l.fin)}: esta app no suena con el celular bloqueado.</small><div class="bs">${bot('ajusta',l,'Cambiar tiempo')}${bot('yafin',l,'Ya terminó')}</div>`)+'</article>'}
- if(pen.length){let w=0,d=0,j=0;for(const l of pen){const a=suele(l.prog,'ml'),b=l.sec==='no'?0:suele(l.prog,'ms');w+=a;d=Math.max(d,w)+b;j=Math.max(j,a+b)}
+ if(pen.length){let w=0,d=0,j=0;for(const l of pen){const a=suele(l,'ml'),b=l.sec==='no'?0:suele(l,'ms');w+=a;d=Math.max(d,w)+b;j=Math.max(j,a+b)}
   o+=`<h3>Por lavar</h3>`+(pen.length>1?`<p class="vacio">Más o menos: ${dura(j)} si las pones a la vez, ${dura(d)} una tras otra.</p>`:'')+pen.map(l=>`<div class="lin"><p>${nombre(l)}<small>${esc(l.prog)} ${l.t}°, ${esc(l.jab)}</small></p><span>${bot('quita',l,'Quitar')} ${bot('arranca',l,'Empezar','hot')}</span></div>`).join('')}
  if(he.length){const v=new Map;for(const l of he)if(!v.has(l.carga))v.set(l.carga,l);
   o+=`<h3>Última vez</h3><div class="lin" style="display:block">${[...v.values()].reverse().map(l=>`<p>${nombre(l)}: ${hace(l.cre)}</p>`).join('')}</div><h3>Historial</h3>`+he.slice(0,60).map(l=>`<div class="lin"><p>${nombre(l)}, ${hace(l.cre)}<small>${esc(l.prog)} ${l.t}°, ${esc(l.jab)}${l.ml?', '+dura(l.ml):''}${l.ms?' + '+dura(l.ms)+' secadora':''}${l.quedo==='mancha'?', quedó mancha':''}</small></p><span>${bot('mancha',l,l.quedo==='mancha'?'Ya salió':'Quedó mancha')} ${bot('quita',l,'Quitar')}</span></div>`).join('')}
@@ -270,11 +278,11 @@ setInterval(()=>{const k=listas();if(k!==prev){if(k>prev){pita();avisa('Terminó
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){prev=listas();lista()}});
 const pm=()=>{$('m').textContent=mi;$('fin').textContent='Termina a las '+hora(Date.now()+mi*6e4)};
 const abre=(tipo,l)=>{modo={tipo,id:l?.id};const seca=tipo==='secar'||tipo==='ajusta'&&l.estado==='secando';
- mi=tipo==='ajusta'?Math.max(5,Math.ceil((l.fin-Date.now())/3e5)*5):suele(l?l.prog:actual().prog,seca?'ms':'ml');
+ mi=tipo==='ajusta'?Math.max(5,Math.ceil((l.fin-Date.now())/3e5)*5):suele(l||actual(),seca?'ms':'ml');
  $('t5').textContent=tipo==='ajusta'?'¿Cuánto falta?':seca?'¿Cuánto en la secadora?':'¿Cuánto dice la máquina?';
- $('pre').innerHTML=(seca?[15,30,45,60]:[30,45,60,90]).map(x=>`<button type="button" data-a="pre" data-m="${x}">${x}</button>`).join('');
+ $('pre').innerHTML=(seca?[30,60,90,120]:[50,60,75,95]).map(x=>`<button type="button" data-a="pre" data-m="${x}">${x}</button>`).join('');
  $('ok').textContent=tipo==='ajusta'?'Guardar':'Empezar';$('luego').hidden=tipo!=='iniciar';pm();if(!$('d-min').open)$('d-min').showModal()};
-const actual=()=>{const[,color,tela]=TODAS[s.carga];const r=calcular({color,tela,eti:s.eti,jabon:s.jabon,mancha:s.mancha.filter(x=>x!=='sucia'),sucia:s.mancha.includes('sucia')});return{carga:s.carga,prog:r.prog,t:r.t,jab:r.jabon,sec:r.sec,mancha:s.mancha.some(x=>x!=='sucia')}};
+const actual=()=>{const[,color,tela]=TODAS[s.carga];const r=calcular({maq:s.maq,color,tela,eti:s.eti,jabon:s.jabon,mancha:s.mancha.filter(x=>x!=='sucia'),sucia:s.mancha.includes('sucia')});return{carga:s.carga,prog:r.prog,t:r.t,jab:r.jabon,sec:r.sec,mancha:s.mancha.some(x=>x!=='sucia')}};
 const nueva=x=>({id:Math.max(Date.now(),...L.map(l=>l.id+1)),cre:Date.now(),min:0,ml:0,ms:0,fin:0,quedo:'',...actual(),...x});
 const ir=t=>{for(const k of['lavar','mias','aprender'])$('v-'+k).hidden=k!==t;for(const b of document.querySelectorAll('nav [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(t==='mias')lista();scrollTo(0,0)};
 
@@ -289,7 +297,7 @@ const Q=[['wash-hand','¿Qué significa?','Lavar a mano',['Usar guantes','No toc
 ['dry-flat','¿Cómo se seca?','Acostada',['Colgada','En la secadora'],'Así la lana no se estira.'],
 ['bleach-do-not','¿Qué prohíbe?','El blanqueador',['La plancha','La secadora'],'Bleichmittel es blanqueador en alemán.'],
 ['iron-low','¿Cómo la planchas?','Con poco calor',['Con mucho calor','No se plancha'],'Un punto: hasta 110 grados.'],
-['','Baumwolle en la máquina es…','Algodón',['Lana','Delicado'],'Es el programa para ropa normal y resistente.'],
+['','Baumwolle en la secadora es…','Algodón',['Lana','Delicado'],'Para camisetas, sábanas y toallas que aguantan calor.'],
 ['','Pflegeleicht es para…','Sintéticos y mezclas',['Toallas','Lana'],'Llénala solo hasta la mitad.'],
 ['','Schleudern significa…','Centrifugar',['Enjuagar','Secar con calor'],'Más vueltas dejan la ropa menos mojada.'],
 ['','¿Para qué es Priva Black?','Ropa oscura',['Ropa blanca','Manchas de grasa'],'Ayuda a cuidar el color oscuro.'],
@@ -297,7 +305,13 @@ const Q=[['wash-hand','¿Qué significa?','Lavar a mano',['Usar guantes','No toc
 ['','Mancha de vómito: ¿primer paso?','Quitar restos y agua fría',['Agua muy caliente','Secadora'],'El calor puede fijar la mancha.'],
 ['','La mancha sigue al salir. ¿Qué haces?','Tratarla y lavar otra vez',['Secarla con calor','Plancharla'],'Primero que salga, después la secadora.'],
 ['','¿Más jabón lava mejor?','No, usa la dosis del envase',['Sí, siempre','Sí, con agua fría'],'De más solo gasta y contamina.'],
-['','¿Cómo metes la ropa oscura?','Al revés',['Mojada','Doblada'],'Lo de afuera se roza menos.']];
+['','¿Cómo metes la ropa oscura?','Al revés',['Mojada','Doblada'],'Lo de afuera se roza menos.'],
+['','En tu lavadora, ¿dónde va el jabón?','En el compartimento II',['En el I','En el de suavizante'],'El I es solo para el prelavado (Vorwäsche).'],
+['','Jabón líquido: ¿cómo va la lengüeta?','Abajo',['Arriba','Da igual'],'Arriba es para jabón en polvo.'],
+['','¿Cuánta ropa cabe en Feinwäsche?','Media máquina',['Llena','Dos prendas'],'El manual dice 4 kg como máximo.'],
+['','En la secadora, Trocken deja la ropa…','Lista para guardar',['Húmeda para planchar','Solo aireada'],'Bügelfeucht la deja un poco húmeda para planchar.'],
+['','¿Cada cuánto limpias el filtro?','Después de cada secado',['Una vez al mes','Nunca'],'Quita la pelusa con la mano, sin agua.'],
+['','¿Una prenda con grasa va a la secadora?','No',['Sí, con calor alto','Sí, al revés'],'El manual pide lavarla bien antes. Lo más seguro es colgarla.']];
 let orden=[],q=0;const mez=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let sabe=new Set;try{const g=JSON.parse(localStorage.getItem('sabe1'));if(Array.isArray(g))sabe=new Set(g.filter(x=>Number.isInteger(x)&&x>=0&&x<Q.length))}catch{}
 const pregunta=()=>{if(!orden.length){orden=mez(Q.map((_,i)=>i).filter(i=>!sabe.has(i)));if(!orden.length)orden=mez(Q.map((_,i)=>i))}q=orden.pop();const[im,p,b,m]=Q[q];
