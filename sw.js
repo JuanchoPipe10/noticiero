@@ -1,8 +1,8 @@
 // Red primero; si no hay conexión, la última edición guardada.
-const CACHE = 'noticiero-1';
-const FILES = ['./', 'noticias.json', 'manifest.webmanifest', 'icons/icon-192.png',
+const CACHE = 'noticiero-2';
+const FILES = ['./', 'style.css', 'app.js', 'noticias.json', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2',
-  'fonts/familjen-grotesk-latin-500-normal.woff2', 'fonts/familjen-grotesk-latin-700-normal.woff2'];
+  'fonts/familjen-grotesk-latin-700-normal.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

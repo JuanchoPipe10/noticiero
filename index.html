@@ -1,145 +1,51 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Noticiero</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Noticias del mundo y avances en IA, animales, espacio y robots, con el tiempo que toma leerlas.">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Noticiero</title>
+<meta name="description" content="Las noticias del mundo y los avances más sorprendentes, una por pantalla y con final.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ff6a4d">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b0f33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Noticiero">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<style>
-@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Familjen Grotesk";font-weight:500;font-display:swap;src:url(fonts/familjen-grotesk-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0b22);--ink:light-dark(#2b0f33,#fbeae6);--soft:light-dark(#6a4d70,#cbb0c6);--line:light-dark(#e6d6e2,#4a2c52);
---sky:light-dark(#ff6a4d,#3a1444);--sky2:light-dark(#ffb199,#a8324a);--moon:light-dark(#fff0d9,#ffd9c4);--hill:light-dark(#b52e4a,#2c0e35);--front:light-dark(#2b0f33,#120516);--lime:#e4f24a;--plum:light-dark(#2b0f33,#120516);--hot:light-dark(#b8283f,#ff8a70)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding:24px 0 100px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
-p{margin:0}a{color:inherit}
-.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
-header{background:linear-gradient(var(--sky),var(--sky2));position:relative;overflow:hidden}
-header .w{position:relative;padding-top:calc(28px + env(safe-area-inset-top,0px));padding-bottom:clamp(210px,36vw,340px)}
-header>svg{position:absolute;inset:auto 0 0 0;width:100%;height:clamp(230px,42vw,420px);display:block}
-h1{font-size:clamp(36px,7vw,52px)}header p{font-size:18px;margin-top:8px;max-width:34ch}
-header,header p{color:light-dark(#2b0f33,#fff3ee)}
-.ctl{background:var(--plum);color:#fff3ee;padding-block:26px}
-.ctl h2{font-size:26px;margin-bottom:14px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-button{font:600 16px Figtree,system-ui,sans-serif;min-height:46px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
-button[aria-pressed=true],.go{background:var(--lime);color:#2b0f33;border-color:var(--lime)}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.plan{margin:16px 0;font-size:18px;max-width:60ch}.fine{font-size:14px;opacity:.85;margin-top:12px}
-main{padding-block:36px 56px}
-.eds{margin-bottom:24px}.eds:empty{display:none}
-#world{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-bottom:52px}#world article{border-top:4px solid var(--ink);padding-top:12px}#world h3{font-size:22px}#world article.seen{opacity:.6}
-.sec{font-size:30px;margin-bottom:18px}
-#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px}
-article.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
-.pic{border-radius:14px;overflow:hidden;margin-bottom:14px}.lead .pic{margin:0}.pic svg{display:block;width:100%;height:auto}
-h3{font-size:25px}.lead h3{font-size:clamp(28px,4.4vw,42px)}
-.meta{font-size:14px;color:var(--soft);margin-bottom:6px}
-.txt{margin-top:10px;max-width:62ch}.ojo{margin-top:10px;font-size:15px;color:var(--soft);max-width:62ch}
-.open{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;margin-right:12px;font-weight:600;color:var(--hot);text-underline-offset:4px}
-.pick{display:inline-block;background:var(--lime);color:#2b0f33;font-size:14px;font-weight:600;padding:2px 10px;border-radius:99px}
-.talk h3{text-decoration:underline;text-decoration-color:var(--hot);text-underline-offset:5px}
-article.seen .pic{opacity:.45}
-.step{background:var(--sky);color:light-dark(#2b0f33,#fff3ee);padding-block:44px}
-.step h2{font-size:clamp(30px,5vw,46px);max-width:20ch}.step p{margin:12px 0 20px;max-width:52ch;font-size:18px}
-.more{padding-block:40px 120px}.more h2{font-size:28px;margin-bottom:12px}
-.more h3{font-size:21px;margin:26px 0 8px}.more p{max-width:62ch}.more ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
-.more li{border-top:1px solid var(--line);padding:12px 0}.more li a{font-weight:600}
-#bar{position:fixed;inset:auto 0 0 0;background:var(--lime);color:#2b0f33;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px))}
-#bar .w{display:flex;gap:14px;align-items:center;justify-content:space-between}#bar b{font:700 28px "Familjen Grotesk",sans-serif;font-variant-numeric:tabular-nums}
-[hidden]{display:none!important}
-@media(max-width:640px){#world,#list,article.lead,.more ul{grid-template-columns:minmax(0,1fr)}article.lead{gap:14px}}
-</style></head><body>
-<header><div class="w"><h1>Noticiero</h1><p id="fecha">Cargando la edición…</p></div>
-<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Una polilla gigante pasa frente a la luna mientras un perro robot la mira desde una colina">
-<circle cx="640" cy="215" r="170" fill="var(--moon)"/>
-<path d="M0 330Q200 230 420 300T820 290T1200 250V420H0Z" fill="var(--hill)" opacity=".55"/>
-<g transform="translate(650 190) rotate(-14)"><g id="wing"><path d="M8-10C60-120 170-130 205-95C190-30 110 20 10 14Z" fill="#8f2347"/><path d="M8 8C70 10 130 40 120 95C70 110 20 70 6 30Z" fill="#c43c50"/><circle cx="125" cy="-62" r="20" fill="#e4f24a"/><circle cx="125" cy="-62" r="9" fill="#2b0f33"/><path d="M190-100C150-60 90-15 12 4" stroke="#ffb199" stroke-width="4" fill="none"/><path d="M4-34C20-70 40-84 62-88M14-54l14 2M22-66l15 3M34-76l13 4" stroke="#2b0f33" stroke-width="5" fill="none" stroke-linecap="round"/></g><use href="#wing" transform="scale(-1 1)"/><ellipse rx="13" ry="42" cy="6" fill="#2b0f33"/></g>
-<path d="M0 372Q260 300 560 366T1200 340V420H0Z" fill="var(--front)"/>
-<g transform="translate(330 250)" fill="var(--front)" stroke="var(--front)" stroke-linejoin="round" stroke-linecap="round"><rect x="0" y="26" width="112" height="36" rx="12"/><path d="M104 34L128 4" stroke-width="16"/><rect x="112" y="-22" width="50" height="28" rx="8" transform="rotate(-16 137 -8)"/><path d="M16 56L2 80L16 108M34 56L22 80L36 108M84 56L74 80L88 104M102 56L92 80L106 104" stroke-width="10" fill="none"/><path d="M2 32L-18 12" stroke-width="7"/><circle cx="148" cy="-13" r="5" fill="#e4f24a" stroke="none"/></g>
-</svg></header>
-<section class="ctl"><div class="w"><h2>¿Cuánto tiempo tienes?</h2><div class="row" id="times"></div><p class="plan" id="plan"></p>
-<div class="row"><button class="go" id="start">Empezar</button><button id="hear" hidden>Escuchar</button></div>
-<p class="fine">Deja esta página abierta: con el celular bloqueado, el temporizador no suena.</p></div></section>
-<main class="w"><div class="row eds" id="eds"></div><h2 class="sec" id="wt">El mundo hoy</h2><div id="world"></div><h2 class="sec">Los avances</h2><div id="list"></div></main>
-<section class="step" id="paso"><div class="w"><h2 id="pt"></h2><p id="px"></p><button id="done" aria-pressed="false">Marcar como hecho</button></div></section>
-<section class="more w"><h2>Dónde informarte por tu cuenta</h2>
-<p>Todas se abren en el navegador, sin instalar nada. Elige una para el día y usa las otras cuando un tema te importe. Si algo te sorprende mucho, busca la misma noticia en una segunda fuente antes de creerla.</p>
-<h3>El mundo, Alemania y Colombia</h3><ul>
-<li><a href="https://www.dw.com/es/">DW en español</a><br>El mundo y Alemania. Buena para empezar el día.</li>
-<li><a href="https://www.bbc.com/mundo">BBC Mundo</a><br>Explica con calma por qué pasa algo. En español.</li>
-<li><a href="https://www.tagesschau.de/">Tagesschau</a><br>El noticiero público de Alemania. También hace una versión en alemán sencillo: busca «Einfache Sprache».</li>
-<li><a href="https://www.lasillavacia.com/">La Silla Vacía</a><br>Política de Colombia. Publica un resumen corto por la mañana y otro por la noche.</li>
-<li><a href="https://colombiacheck.com/">ColombiaCheck</a><br>Para comprobar si una cadena de WhatsApp o un video viral es falso.</li></ul>
-<h3>Ciencia y tecnología</h3><ul>
-<li><a href="https://spectrum.ieee.org/topic/robotics/">IEEE Spectrum, robots</a><br>Los viernes sale Video Friday, con videos de robots. En inglés.</li>
-<li><a href="https://the-decoder.de/">The Decoder</a><br>Noticias de IA en alemán, para practicar de paso.</li>
-<li><a href="https://www.youtube.com/@TwoMinutePapers">Two Minute Papers</a><br>Avances de IA explicados en video. En inglés.</li></ul></section>
-<div id="bar" hidden><div class="w"><b id="clock"></b><button id="stop">Terminar</button></div></div>
-<script>{
-const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('nj-'+k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem('nj-'+k,JSON.stringify(v))}catch{}};
-const day=(s,o)=>new Date(s+'T12:00').toLocaleDateString('es',o),words=s=>s.split(/\s+/).length;
-const art={
-espacio:'<rect width="600" height="320" fill="#ff6a4d"/><circle cx="470" cy="90" r="120" fill="#ffb199"/><path d="M0 270q300-50 600 0v50H0z" fill="#2b0f33"/><path d="M150 20h26v262h-26z" fill="#2b0f33"/><path d="M176 96h112M176 124h112" stroke="#2b0f33" stroke-width="12"/><path d="M270 80q30-70 60 0v130h-60z" fill="#fff0d9"/><path d="M300 28q30 22 30 52v130h-30z" fill="#e3c3b8"/><path d="M270 170l-24 44h24zM330 170l24 44h-24z" fill="#8f2347"/><path d="M280 212h40l-20 58z" fill="#e4f24a"/>',
-animales:'<rect width="600" height="320" fill="#8f2347"/><circle cx="300" cy="170" r="135" fill="#c43c50"/><path d="M60 170Q300-40 540 170Q300 380 60 170Z" fill="#fff0d9"/><circle cx="300" cy="170" r="92" fill="#ff6a4d"/><circle cx="300" cy="170" r="70" fill="#ffb199"/><ellipse cx="300" cy="170" rx="20" ry="66" fill="#2b0f33"/><circle cx="335" cy="130" r="14" fill="#fff"/>',
-polilla:'<rect width="600" height="320" fill="#ffb199"/><circle cx="300" cy="160" r="130" fill="#fff0d9"/><g transform="translate(300 180) scale(1.15)"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/><ellipse rx="13" ry="42" cy="6" fill="#2b0f33"/></g>',
-ia:'<rect width="600" height="320" fill="#e4f24a"/><g stroke="#2b0f33" stroke-width="5" fill="none">'+[70,160,250].map(a=>[50,125,200,275].map(b=>`<path d="M130 ${a}L300 ${b}L470 ${a}"/>`).join('')).join('')+'</g><g fill="#2b0f33">'+[70,160,250].map(a=>`<circle cx="130" cy="${a}" r="22"/><circle cx="470" cy="${a}" r="22"/>`).join('')+'</g><g fill="#ff6a4d" stroke="#2b0f33" stroke-width="5">'+[50,125,200,275].map(b=>`<circle cx="300" cy="${b}" r="24"/>`).join('')+'</g>',
-robots:'<rect width="600" height="320" fill="#ffb199"/><path d="M0 320L170 90L290 230L400 60L600 320z" fill="#ff6a4d"/><path d="M400 60l-44 70 34-10 22 18 32-18z" fill="#fff0d9"/><path d="M0 290q300-60 600 0v30H0z" fill="#2b0f33"/><g fill="#2b0f33" stroke="#2b0f33" stroke-linecap="round" stroke-linejoin="round"><rect x="200" y="140" width="170" height="54" rx="16"/><path d="M360 150l34-30" stroke-width="22"/><rect x="376" y="84" width="76" height="42" rx="12"/><path d="M222 186l-20 36 22 46M250 186l-18 36 22 46M328 186l-16 36 22 46M354 186l-16 36 22 46" stroke-width="14" fill="none"/></g><circle cx="430" cy="104" r="8" fill="#e4f24a"/>'};
-const names={mundo:'Mundo',espacio:'Espacio',animales:'Animales',ia:'IA',robots:'Robots'};
-let all=[],ed,mins=get('mins',10),loaded=Date.now(),seen=new Set(get('seen',[])),tick,speaking=false,ac;
-const calc=()=>{const base=Math.max(1,Math.round(ed.noticias.reduce((a,n)=>a+words(n.titulo+' '+n.resumen+' '+n.ojo),0)/200));let left=mins-base;const W=ed.noticias.filter(n=>n.tema==='mundo'),T=ed.noticias.filter(n=>n.tema!=='mundo'),mix=T.flatMap((n,i)=>W[i]?[n,W[i]]:[n]).concat(W.slice(T.length));const p=mix.filter(n=>n.min<=left&&(left-=n.min,1));return{base,p}};
-function draw(){
- const {base,p}=calc(),ids=new Set(p.map(n=>n.id)),sum=base+p.reduce((a,n)=>a+n.min,0);
- $('fecha').textContent='Edición del '+day(ed.fecha,{weekday:'long',day:'numeric',month:'long'});
- $('times').innerHTML=[5,10,15,20].map(m=>`<button data-m="${m}" aria-pressed="${m===mins}">${m} min</button>`).join('');
- $('plan').textContent=`Los resúmenes de aquí toman unos ${base} minutos. `+(p.length?`Además te ${p.length>1?`alcanza para los ${p.length} artículos marcados`:'alcanza para el artículo marcado'}. En total, unos ${sum} minutos.`:'Con este tiempo, quédate solo con ellos.');
- $('eds').innerHTML=all.length>1?all.map((e,i)=>`<button data-e="${i}" aria-pressed="${e===ed}">${esc(day(e.fecha,{day:'numeric',month:'short'}))}</button>`).join(''):'';
- const body=(n,meta)=>`<p class="meta">${meta} ${ids.has(n.id)?'<span class="pick">Te da tiempo de abrirlo</span>':''}</p><h3>${esc(n.titulo)}</h3><p class="txt">${esc(n.resumen)}</p>${n.ojo?`<p class="ojo"><b>Ojo:</b> ${esc(n.ojo)}</p>`:''}${/^https:\/\//.test(n.url)?`<a class="open" data-id="${esc(n.id)}" href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.fuente)}, ${n.min} min en ${esc(n.idioma)}</a>`:''}${seen.has(n.id)?'<span class="meta">Ya lo abriste</span>':''}`;
- const date=n=>esc(day(n.publicado,{day:'numeric',month:'long'})),W=ed.noticias.filter(n=>n.tema==='mundo');
- $('wt').hidden=$('world').hidden=!W.length;
- $('world').innerHTML=W.map(n=>`<article id="n-${esc(n.id)}" class="${seen.has(n.id)?'seen':''}">${body(n,date(n))}</article>`).join('');
- $('list').innerHTML=ed.noticias.filter(n=>n.tema!=='mundo').map((n,i)=>`<article id="n-${esc(n.id)}" class="${i?'':'lead'} ${seen.has(n.id)?'seen':''}"><div class="pic"><svg viewBox="0 0 600 320" aria-hidden="true">${art[n.arte]||art[n.tema]||art.ia}</svg></div><div>${body(n,esc(names[n.tema]||n.tema)+', '+date(n))}</div></article>`).join('');
- $('pt').textContent=ed.paso.titulo;$('px').textContent=ed.paso.texto;
- const d=get('done',[]).includes(ed.fecha);$('done').setAttribute('aria-pressed',d);$('done').textContent=d?'Hecho':'Marcar como hecho';
- hearLabel();
-}
-function hearLabel(){if(ed)$('hear').textContent=speaking?'Parar la voz':`Escuchar, unos ${Math.max(1,Math.round(ed.noticias.reduce((a,n)=>a+words(n.titulo+' '+n.resumen),0)/150))} min`}
-function finish(ring){clearInterval(tick);tick=0;put('end',0);$('bar').hidden=true;
- if(ring&&ac)try{[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=780;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2)})}catch{}
- $('paso').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-function run(){const show=()=>{const s=Math.ceil((get('end',0)-Date.now())/1000);if(s<=0)return finish(true);$('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};clearInterval(tick);$('bar').hidden=false;tick=setInterval(show,500);show()}
-$('times').onclick=e=>{const b=e.target.closest('[data-m]');if(b){mins=+b.dataset.m;put('mins',mins);draw()}};
-$('eds').onclick=e=>{const b=e.target.closest('[data-e]');if(b){ed=all[+b.dataset.e];draw()}};
-$('world').onclick=$('list').onclick=e=>{const a=e.target.closest('[data-id]');if(a){seen.add(a.dataset.id);put('seen',[...seen].slice(-100));setTimeout(draw,300)}};
-$('start').onclick=()=>{try{ac??=new AudioContext();ac.resume()}catch{}put('end',Date.now()+mins*6e4);run();document.querySelector('main').scrollIntoView()};
-$('stop').onclick=()=>finish(false);
-$('done').onclick=()=>{const d=new Set(get('done',[]));d.has(ed.fecha)?d.delete(ed.fecha):d.add(ed.fecha);put('done',[...d].slice(-60));draw()};
-const synth=window.speechSynthesis,unmark=()=>document.querySelectorAll('.talk').forEach(x=>x.classList.remove('talk'));
-let turn=0;
-function hush(){turn++;synth.cancel();speaking=false;unmark();hearLabel()}
-$('hear').hidden=!synth;
-$('hear').onclick=()=>{
- if(speaking)return hush();
- const mine=++turn,lines=ed.noticias.map(n=>({id:n.id,text:n.titulo+'. '+n.resumen})).concat({text:'Y ahora, suelta la pantalla. '+ed.paso.titulo+'.'});
- const voice=synth.getVoices().find(v=>/^es/i.test(v.lang));
- speaking=true;hearLabel();
- const next=()=>{
-  if(mine!==turn)return;
-  const l=lines.shift();unmark();
-  if(!l){speaking=false;return hearLabel()}
-  const x=l.id&&$('n-'+l.id);if(x){x.classList.add('talk');x.scrollIntoView({block:'center'})}
-  const u=new SpeechSynthesisUtterance(l.text);u.lang=voice?.lang||'es-ES';if(voice)u.voice=voice;
-  u.onend=next;u.onerror=()=>{if(mine===turn)hush()};synth.speak(u)};
- next()};
-const load=()=>fetch('noticias.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{all=d.sort((a,b)=>b.fecha.localeCompare(a.fecha));ed=all[0];draw();const end=get('end',0);if(end>Date.now())run();else put('end',0)}).catch(()=>{$('fecha').textContent='No se pudo cargar la edición. Revisa tu conexión y vuelve a abrirla.'});
-load();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!speaking&&!tick&&Date.now()-loaded>18e5){loaded=Date.now();load()}});
-navigator.serviceWorker?.register('sw.js').catch(()=>{});
-}</script></body></html>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bars" aria-hidden="true"></div>
+<main id="pager" tabindex="0" aria-label="Noticias de hoy">
+  <section class="card cover">
+    <div class="art"><svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><g id="wing"><path d="M8-10C60-120 170-130 205-95C190-30 110 20 10 14Z" fill="#8f2347"/><path d="M8 8C70 10 130 40 120 95C70 110 20 70 6 30Z" fill="#c43c50"/><circle cx="125" cy="-62" r="20" fill="#e4f24a"/><circle cx="125" cy="-62" r="9" fill="#2b0f33"/><path d="M4-34C20-70 40-84 62-88" stroke="#2b0f33" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+      <g id="moth"><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/><ellipse rx="13" ry="42" cy="6" fill="#2b0f33"/></g></defs>
+      <circle cx="200" cy="215" r="135" fill="#fff0d9"/><use href="#moth" transform="translate(200 225) rotate(-10) scale(.85)"/></svg></div>
+    <div class="text"><h1>Noticiero</h1><p id="when">Cargando la edición…</p>
+      <div class="row"><button id="go" class="main" hidden>Empezar</button><button id="hear" hidden>Escuchar</button></div>
+      <button id="more" class="link">Ediciones anteriores y fuentes</button></div>
+  </section>
+</main>
+<nav id="nav"><button id="prev" aria-label="Anterior">Anterior</button><button id="next" aria-label="Siguiente">Siguiente</button></nav>
+
+<dialog id="sheet" aria-labelledby="st"><h2 id="st"></h2><p id="sx"></p><p id="so"></p><a id="sl" class="main" target="_blank" rel="noopener"></a><button class="close">Cerrar</button></dialog>
+
+<dialog id="extra" aria-labelledby="et"><h2 id="et">Dónde informarte</h2>
+<div id="eds" class="row"></div>
+<p>Si algo te sorprende mucho, búscalo en una segunda fuente antes de creerlo.</p>
+<ul>
+<li><a href="https://www.dw.com/es/" target="_blank" rel="noopener">DW en español</a> El mundo y Alemania.</li>
+<li><a href="https://www.bbc.com/mundo" target="_blank" rel="noopener">BBC Mundo</a> Explica por qué pasa algo.</li>
+<li><a href="https://www.tagesschau.de/" target="_blank" rel="noopener">Tagesschau</a> Alemania. Busca «Einfache Sprache» para alemán sencillo.</li>
+<li><a href="https://www.lasillavacia.com/" target="_blank" rel="noopener">La Silla Vacía</a> Política de Colombia.</li>
+<li><a href="https://colombiacheck.com/" target="_blank" rel="noopener">ColombiaCheck</a> Comprueba cadenas y videos virales.</li>
+<li><a href="https://spectrum.ieee.org/topic/robotics/" target="_blank" rel="noopener">IEEE Spectrum</a> Robots, en inglés.</li>
+<li><a href="https://the-decoder.de/" target="_blank" rel="noopener">The Decoder</a> IA, en alemán.</li>
+<li><a href="https://www.youtube.com/@TwoMinutePapers" target="_blank" rel="noopener">Two Minute Papers</a> Avances de IA en video, en inglés.</li>
+</ul><p class="small">Los resúmenes los escribe Claude, una IA. Puede equivocarse: la fuente original manda.</p><button class="close">Cerrar</button></dialog>
+<script src="app.js"></script>
+</body>
+</html>

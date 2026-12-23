@@ -1,0 +1,49 @@
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
+:root{--ink:#2b0f33;--lime:#e4f24a;--cream:#fff0d9;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--ink)}
+body{font:18px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+
+#pager{position:fixed;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:none;scrollbar-width:none;outline:none}
+#pager::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-rows:minmax(0,46fr) minmax(0,54fr);background:var(--b);color:var(--c,var(--ink))}
+.art{overflow:hidden}.art svg{display:block;width:100%;height:100%}
+.text{overflow-y:auto;padding:22px 24px calc(84px + var(--bot))}
+.tag{font-size:16px;font-weight:600;margin-bottom:8px}
+.text h2{font-size:clamp(29px,8vw,40px)}
+.text h1{font-size:clamp(44px,13vw,64px)}
+.text p.s{font-size:19px;margin-top:12px;max-width:42ch}
+.cover{--b:#ff6a4d}.cover #when{margin-top:8px;font-size:19px;max-width:30ch}
+.mundo{--b:#2b0f33;--c:#fff0d9}.espacio{--b:#ff6a4d}.animales{--b:#8f2347;--c:#fff0d9}.ia{--b:#e4f24a}.robots{--b:#ffb199}
+.fin{--b:#fff0d9}
+
+button,.main{font:600 17px/1.2 Figtree,system-ui,sans-serif;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;touch-action:manipulation}
+.main{background:var(--ink);color:#fff0d9;border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.link{border:0;padding:0;margin-top:8px;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+.card .open{margin-top:16px}
+:focus-visible{outline:3px solid #ff8a70;outline-offset:3px}
+
+#bars{position:fixed;z-index:2;inset:0 0 auto 0;display:flex;gap:4px;padding:calc(10px + var(--top)) 14px 14px;background:linear-gradient(#2b0f3399,#2b0f3300);pointer-events:none}
+#bars i{flex:1;height:4px;border-radius:4px;background:#fff6}#bars i.on{background:#fff}
+#nav{position:fixed;z-index:2;inset:auto 0 0 0;display:flex;justify-content:space-between;padding:0 18px calc(18px + var(--bot));pointer-events:none}
+#nav button{pointer-events:auto;background:var(--ink);color:#fff0d9;border-color:#fff0d9}
+#nav #next{margin-left:auto}
+
+dialog{width:100%;max-width:620px;max-height:88%;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:26px 24px calc(24px + var(--bot));background:#fff;color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#120516aa}
+dialog h2{font-size:27px;margin-bottom:12px}dialog p{margin-bottom:14px}
+dialog .main{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;margin-bottom:10px;padding-block:10px}
+dialog .close{width:100%}
+dialog ul{list-style:none;margin:0 0 14px;padding:0}dialog li{padding:10px 0;border-top:1px solid #e6d6e2}dialog li a{font-weight:600;display:block}
+#eds{margin:0 0 16px}#eds [aria-pressed=true]{background:var(--lime)}
+.small{font-size:15px;color:#6a4d70}
+
+@media(orientation:landscape){.card{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}.text{padding-top:calc(44px + var(--top));align-self:stretch}.card .text{padding-inline:clamp(24px,4vw,64px)}.text h2{font-size:clamp(28px,3.6vw,52px)}.text h1{font-size:clamp(40px,6vw,80px)}}
+@media(orientation:landscape) and (min-height:600px){.text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
+@media(max-height:620px) and (orientation:portrait){.card{grid-template-rows:minmax(0,30fr) minmax(0,70fr)}.text{padding-top:16px;padding-bottom:calc(76px + var(--bot))}.text h2{font-size:27px}.text p.s{font-size:17px;margin-top:8px}.card .open{margin-top:12px}#nav #prev{display:none}}
