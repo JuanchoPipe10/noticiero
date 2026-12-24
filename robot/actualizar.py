@@ -4,7 +4,7 @@ Sin IA ni claves: usa el titular y el resumen que publica cada medio y enlaza al
 artículo. Si no hay bastantes noticias, no cambia nada y sigue la edición anterior.
 Uso: python3 robot/actualizar.py [--rehacer]   (--rehacer cambia la edición de hoy)
 """
-import html, json, re, sys, unicodedata, urllib.request
+import gzip, html, json, re, sys, unicodedata, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -104,9 +104,14 @@ def fecha(s):
 def leer(medio, url, tema):
     pet = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; noticiero-rss/1.0)'})
     with urllib.request.urlopen(pet, timeout=25) as r:
-        raiz = ET.fromstring(r.read(8_000_000).strip())
+        datos = r.read(8_000_000)
+    if datos[:2] == b'\x1f\x8b':
+        datos = gzip.decompress(datos)
+    raiz = ET.fromstring(datos.strip())
     ahora, sale = datetime.now(timezone.utc), []
-    for it in (e for e in raiz.iter() if e.tag.split('}')[-1] in ('item', 'entry')):
+    entradas = [e for e in raiz.iter() if e.tag.split('}')[-1] in ('item', 'entry')]
+    print(f'{medio}: {len(entradas)} entradas', end=', ')
+    for it in entradas:
         c = {}
         for e in it:
             k = e.tag.split('}')[-1]
@@ -124,7 +129,9 @@ def leer(medio, url, tema):
         if tiene(FUERA, titulo) or titulo.endswith('…'):
             continue
         t = tema or next((n for n, p in TEMAS if tiene(p, titulo)), None)
-        if t:
+        if not t:
+            print(f'\n   sin tema: {titulo[:90]}', end='')
+        else:
             n = {'id': re.sub(r'[^a-z0-9]+', '-', plano(titulo)).strip('-')[:60], 'tema': t, 'titulo': titulo.rstrip('.'),
                  'corto': recorta(texto, 170), 'resumen': recorta(texto, 420), 'ojo': '', 'fuente': medio,
                  'publicado': cuando.date().isoformat(), 'idioma': 'español', 'url': enlace}
@@ -161,7 +168,11 @@ def elegir(grupos, vistas):
     mundo = [n for n in elegidas if n['tema'] == 'mundo']
     resto = [n for n in elegidas if n['tema'] != 'mundo']
     # Primero uno de cada tema, para que haya variedad.
-    resto.sort(key=lambda n: [m for m in resto if m['tema'] == n['tema']].index(n))
+    veces, turno = {}, []
+    for n in resto:
+        veces[n['tema']] = veces.get(n['tema'], 0) + 1
+        turno.append((veces[n['tema']], n))
+    resto = [n for _, n in sorted(turno, key=lambda x: x[0])]
     return mundo + resto[:TOTAL - len(mundo)]
 
 
@@ -176,7 +187,7 @@ def main():
     for medio, url, tema in FUENTES:
         try:
             lista = leer(medio, url, tema)
-            print(f'{medio}: {len(lista)} útiles')
+            print(f'{len(lista)} útiles')
             grupos.append(lista)
         except Exception as e:  # una fuente caída no debe parar a las demás
             print(f'{medio}: FALLA ({type(e).__name__}: {e})')
