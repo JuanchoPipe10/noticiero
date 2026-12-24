@@ -1,0 +1,32 @@
+name: Noticias del día
+on:
+  schedule:
+    - cron: '17 4 * * *'
+    - cron: '43 7 * * *' # segundo intento; no hace nada si ya hay edición
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['robot/**', '.github/workflows/noticias.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: noticias
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: python3 robot/actualizar.py ${{ github.event_name == 'push' && '--rehacer' || '' }}
+      - name: Publicar
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet noticias.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Noticias del día' noticias.json
+          git pull --rebase origin main
+          git push origin HEAD:main HEAD:gh-pages
+          # Una subida hecha por este robot no publica la página sola: se pide aquí.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

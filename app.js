@@ -105,7 +105,7 @@ pager.addEventListener('click', e => {
   $('so').hidden = !n.ojo;
   $('sl').hidden = !/^https:\/\//.test(n.url);
   $('sl').href = $('sl').hidden ? '#' : n.url;
-  $('sl').textContent = `Leer en ${n.fuente}, ${n.min} min en ${n.idioma}`;
+  $('sl').textContent = n.min ? `Leer en ${n.fuente}, ${n.min} min en ${n.idioma}` : `Leer en ${n.fuente}`;
   $('sheet').showModal();
 });
 document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => {

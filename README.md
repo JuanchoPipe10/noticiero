@@ -6,6 +6,6 @@ Página de noticias en español: el mundo, IA, animales, espacio y robots. Una n
 - `index.html`, `style.css` y `app.js`: la app, sin dependencias ni rastreadores.
 - `sw.js`: guarda la última edición para leerla sin conexión.
 
-Los resúmenes los escribe Claude, una IA, a partir de los artículos enlazados. Puede equivocarse: la fuente original manda.
+`robot/actualizar.py` crea la edición de cada día con los titulares y resúmenes RSS de cada medio, y siempre enlaza al artículo. Lo ejecuta GitHub Actions (`.github/workflows/noticias.yml`), sin IA ni claves. Si hay pocas noticias o fallan las fuentes, queda la última edición buena. La edición del 23-dic-2026 la escribió Claude, una IA.
 
 Para probarla: `python3 -m http.server` y abrir `http://localhost:8000`.
