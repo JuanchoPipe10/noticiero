@@ -1,5 +1,5 @@
 // Red primero; si no hay conexión, la última copia guardada.
-const CACHE = 'inicio-1';
+const CACHE = 'inicio-2';
 const FILES = ['./', '../noticias.json', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/familjen-grotesk-latin-700-normal.woff2', 'fonts/figtree-latin-600-normal.woff2'];
 self.addEventListener('install', e => {

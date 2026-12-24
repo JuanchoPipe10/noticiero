@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Estudio de hoy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Diez preguntas ya elegidas y dos tareas pequeñas al día. Lo que fallas vuelve antes.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#bfe8d4">
+<meta name="apple-mobile-web-app-title" content="Estudio">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+@font-face{font-family:"Familjen Grotesk";font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format("woff2")}
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:light;--bg:#bfe8d4;--ink:#0c2f27;--soft:#2c5a4d;--card:#f3fff8;--go:#0c4d3d;--hot:#d62b5b}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.45 Figtree,system-ui,sans-serif}
+main{max-width:620px;min-height:100vh;min-height:100dvh;margin:auto;display:flex;flex-direction:column;gap:18px;
+padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+.pasos{display:flex;gap:5px}.pasos i{flex:1;height:9px;border-radius:5px;background:#8fcab0}.pasos i.si{background:var(--go)}.pasos i.no{background:var(--hot)}
+p{margin:0}.tema{font-weight:600;color:var(--soft)}
+h1{font:700 clamp(25px,6.7vw,33px)/1.2 "Familjen Grotesk",system-ui,sans-serif;margin:0;text-wrap:pretty;overflow-wrap:break-word}
+h1:focus{outline:0}h1.largo{font-size:clamp(23px,5.9vw,28px)}
+.lee{font-size:19px;background:var(--card);border-radius:18px;padding:16px 18px}
+.hueco{display:inline-block;min-width:84px;border-bottom:4px solid var(--hot)}h1 u{text-decoration:none;border-bottom:4px solid var(--go)}
+.ops{display:grid;gap:11px}
+button{font:600 18px/1.3 Figtree,system-ui,sans-serif;color:var(--ink);min-height:58px;border:0;border-radius:16px;padding:13px 18px;background:var(--card);
+text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{filter:brightness(.94)}button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+button:disabled{background:none;color:var(--soft);text-decoration:line-through;box-shadow:inset 0 0 0 2px #8fcab0}
+button.bien:disabled{background:var(--go);color:#fff;text-decoration:none;box-shadow:none}
+button.m{background:var(--go);color:#fff;text-align:center;width:100%}
+button.t{background:none;padding:8px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;align-self:flex-start}
+.nota{background:#ffe27a;color:#2f2600;border-radius:16px;padding:14px 18px;display:grid;gap:8px}
+.abajo{margin-top:auto;display:grid;gap:8px;padding-top:6px}
+table{width:100%;border-collapse:collapse}td{padding:11px 0;border-top:2px solid #8fcab0;vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;padding-left:12px}
+td small{display:block;font-size:16px;color:var(--soft)}
+</style></head>
+<body><main>
+<div class="pasos" id="pasos" role="img"></div>
+<div id="cuerpo" style="display:contents"></div>
+</main>
+<script src="preguntas.js"></script>
+<script src="app.js"></script>
+</body></html>
