@@ -39,7 +39,7 @@ function draw(start = 0) {
   $('go').hidden = false;
   pager.insertAdjacentHTML('beforeend', ed.noticias.map((x, i) => {
     const kind = NAMES[x.tema] ? x.tema : 'mundo';
-    return `<section class="card ${kind}">${pic(ART[x.arte] ? x.arte : kind)}<div class="text"><p class="tag">${NAMES[kind]}</p><h2>${esc(x.titulo)}</h2><p class="s">${esc(short(x))}</p><button class="open" data-i="${i}">Saber más</button></div></section>`;
+    return `<section class="card ${kind}${x.titulo.length > 55 ? ' long' : ''}">${pic(ART[x.arte] ? x.arte : kind)}<div class="text"><p class="tag">${NAMES[kind]}</p><h2>${esc(x.titulo)}</h2><p class="s">${esc(short(x))}</p><button class="open" data-i="${i}">Saber más</button></div></section>`;
   }).join('') + `<section class="card fin">${pic('fin')}<div class="text"><h2>Ya estás al día</h2><p class="s">No hay más por hoy. Ahora, fuera de la pantalla: <b>${esc(ed.paso.titulo.charAt(0).toLowerCase() + ed.paso.titulo.slice(1))}</b>.</p><button class="open" id="done"></button></div></section>`);
   $('bars').innerHTML = '<i></i>'.repeat(n + 2);
   $('eds').innerHTML = editions.length > 1 ? editions.map((e, i) => `<button data-e="${i}" aria-pressed="${e === ed}">${esc(day(e.fecha, { day: 'numeric', month: 'short' }))}</button>`).join('') : '';

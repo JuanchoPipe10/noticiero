@@ -134,7 +134,7 @@ def leer(medio, url, tema):
         if not t:
             continue
         n = {'id': re.sub(r'[^a-z0-9]+', '-', plano(titulo)).strip('-')[:60], 'tema': t, 'titulo': titulo.rstrip('.'),
-             'corto': recorta(texto, 200), 'resumen': recorta(texto, 420), 'ojo': '', 'fuente': medio,
+             'corto': recorta(texto, 230 - len(titulo)), 'resumen': recorta(texto, 420), 'ojo': '', 'fuente': medio,
              'publicado': cuando.date().isoformat(), 'idioma': 'español', 'url': enlace}
         if t == 'animales' and tiene(INSECTOS, titulo):
             n['arte'] = 'polilla'

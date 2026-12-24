@@ -47,3 +47,5 @@ dialog ul{list-style:none;margin:0 0 14px;padding:0}dialog li{padding:10px 0;bor
 @media(orientation:landscape){.card{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}.text{padding-top:calc(44px + var(--top));align-self:stretch}.card .text{padding-inline:clamp(24px,4vw,64px)}.text h2{font-size:clamp(28px,3.6vw,52px)}.text h1{font-size:clamp(40px,6vw,80px)}}
 @media(orientation:landscape) and (min-height:600px){.text{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
 @media(max-height:620px) and (orientation:portrait){.card{grid-template-rows:minmax(0,30fr) minmax(0,70fr)}.text{padding-top:16px;padding-bottom:calc(76px + var(--bot))}.text h2{font-size:27px}.text p.s{font-size:17px;margin-top:8px}.card .open{margin-top:12px}#nav #prev{display:none}}
+@media(orientation:portrait){.long .text h2{font-size:clamp(23px,6.1vw,30px);line-height:1.12}.long .text p.s{font-size:17px;margin-top:10px}}
+@media(max-height:620px) and (orientation:portrait){.long .text h2{font-size:21px}.long .text p.s{font-size:15.5px;margin-top:6px}}

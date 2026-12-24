@@ -1,5 +1,5 @@
 // Red primero; si no hay conexión, la última edición guardada.
-const CACHE = 'noticiero-3';
+const CACHE = 'noticiero-4';
 const FILES = ['./', 'style.css', 'app.js', 'noticias.json', 'manifest.webmanifest', 'icons/icon-192.png',
   'fonts/figtree-latin-400-normal.woff2', 'fonts/figtree-latin-600-normal.woff2',
   'fonts/familjen-grotesk-latin-700-normal.woff2'];
