@@ -10,7 +10,7 @@
     "id": "catherine-pollard-ratificada-como-secretaria-general-interin",
     "tema": "mundo",
     "titulo": "Catherine Pollard, ratificada como secretaria general interina de ONU",
-    "corto": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que ejercerá sus…",
+    "corto": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que ejercerá sus responsabilidades con \"prudencia…",
     "resumen": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que ejercerá sus responsabilidades con \"prudencia y moderación\".",
     "ojo": "",
     "fuente": "DW",
@@ -46,49 +46,13 @@
     "id": "yang-mills-pvsnp-y-la-conjetura-de-hodge-problemas-del-milen",
     "tema": "ia",
     "titulo": "Yang-Mills, PvsNP y la conjetura de Hodge, Problemas del Milenio para los que la IA aún no ha presentado soluciones",
-    "corto": "OpenAI ha presentado este año soluciones a dos Problemas del Milenio (las ecuaciones de Navier-Stokes y la conjetura de Birch y Swinnerton-Dyer), mientras que Anthropic…",
+    "corto": "OpenAI ha presentado este año soluciones a dos Problemas del Milenio (las ecuaciones de Navier-Stokes y la conjetura de Birch y Swinnerton-Dyer), mientras que Anthropic anunció su solución a la…",
     "resumen": "OpenAI ha presentado este año soluciones a dos Problemas del Milenio (las ecuaciones de Navier-Stokes y la conjetura de Birch y Swinnerton-Dyer), mientras que Anthropic anunció su solución a la Hipótesis de Riemann, por lo que, de confirmarse que estas soluciones son válidas, quedarían tres Problemas del Milenio por resolver de los siete propuestos por el Instituto Clay de Matemáticas.",
     "ojo": "",
     "fuente": "Europa Press",
     "publicado": "2026-12-21",
     "idioma": "español",
     "url": "https://www.europapress.es/ciencia/noticia-yan-mills-pvsnp-conjetura-hodge-problemas-milenio-ia-aun-no-presentado-soluciones-20261221141909.html"
-   },
-   {
-    "id": "la-luna-fria-la-luna-llena-mas-cercana-a-la-tierra-del-ano-e",
-    "tema": "espacio",
-    "titulo": "La “luna fría”, la luna llena más cercana a la Tierra del año, es esta noche: qué es y a qué hora verla",
-    "corto": "La tercera superluna de 2026 es también la última luna llena del año y la más brillante.",
-    "resumen": "La tercera superluna de 2026 es también la última luna llena del año y la más brillante. Esto es todo lo que debes de saber para apreciar este fenómeno espectacular un día antes de Nochebuena.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/la-luna-fria-la-luna-llena-mas-cercana-a-la-tierra-del-ano-es-esta-noche-que-es-y-a-que-hora-verla"
-   },
-   {
-    "id": "un-elefante-de-hace-2-6-millones-de-anos-revela-un-momento-c",
-    "tema": "animales",
-    "titulo": "Un elefante de hace 2.6 millones de años revela un momento clave en la historia de la tecnología humana",
-    "corto": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros homininos aprovecharon la carne de un…",
-    "resumen": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros homininos aprovecharon la carne de un elefante gigantesco hace 2.6 millones de años.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-19",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/un-elefante-de-hace-26-millones-de-anos-revela-un-momento-clave-en-la-historia-de-la-tecnologia-humana"
-   },
-   {
-    "id": "las-6-cosas-que-mas-nos-impresionaron-del-gitex-2026-en-duba",
-    "tema": "robots",
-    "titulo": "Las 6 cosas que más nos impresionaron del GITEX 2026 en Dubái: de los robots que hacen la cama a los mapas que predicen incendios",
-    "corto": "Robots que hacen las tareas del hogar, agentes de IA que realizan trámites gubernamentales y sistemas de cirugía robótica fueron parte de lo que vimos en Dubái.",
-    "resumen": "Robots que hacen las tareas del hogar, agentes de IA que realizan trámites gubernamentales y sistemas de cirugía robótica fueron parte de lo que vimos en Dubái.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-18",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/las-6-cosas-que-mas-nos-impresionaron-del-gitex-2026-en-dubai-de-los-robots-que-hacen-la-cama-a-los-mapas-que-predicen-incendios"
    },
    {
     "id": "la-nasa-ha-mirado-la-tierra-como-lo-harian-unos-extraterrest",
@@ -101,6 +65,42 @@
     "publicado": "2026-12-23",
     "idioma": "español",
     "url": "https://www.xataka.com/espacio/nasa-ha-mirado-tierra-como-harian-unos-extraterrestres-reflejo-mar-nos-delata"
+   },
+   {
+    "id": "un-elefante-de-hace-2-6-millones-de-anos-revela-un-momento-c",
+    "tema": "animales",
+    "titulo": "Un elefante de hace 2.6 millones de años revela un momento clave en la historia de la tecnología humana",
+    "corto": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros homininos aprovecharon la carne de un elefante gigantesco hace 2.6…",
+    "resumen": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros homininos aprovecharon la carne de un elefante gigantesco hace 2.6 millones de años.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-19",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/un-elefante-de-hace-26-millones-de-anos-revela-un-momento-clave-en-la-historia-de-la-tecnologia-humana"
+   },
+   {
+    "id": "aston-martin-rompio-su-acuerdo-de-f1-con-un-fabricante-de-dr",
+    "tema": "robots",
+    "titulo": "Aston Martin rompió su acuerdo de F1 con un fabricante de drones militares tras revelarse sus vínculos con Israel",
+    "corto": "En redes sociales, la colaboración de Aston Martin con Ondas se convirtió en un asunto serio.",
+    "resumen": "En redes sociales, la colaboración de Aston Martin con Ondas se convirtió en un asunto serio. El acuerdo prometía un intercambio de conocimientos de ingeniería, pero, mientras tanto, el fabricante de drones ampliaba sus operaciones en el sector de defensa israelí.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-17",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/aston-martin-rompio-su-acuerdo-de-f1-con-un-fabricante-de-drones-militares-tras-revelarse-sus-vinculos-con-israel"
+   },
+   {
+    "id": "probe-hermes-un-agente-de-ia-que-es-extremadamente-proactivo",
+    "tema": "ia",
+    "titulo": "Probé Hermes, un agente de IA que es extremadamente proactivo (me da miedo)",
+    "corto": "Los agentes de IA se están volviendo increíblemente inteligentes y muy capaces. Ahora quiero deshacerme de ellos.",
+    "resumen": "Los agentes de IA se están volviendo increíblemente inteligentes y muy capaces. Ahora quiero deshacerme de ellos.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-23",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/probe-hermes-un-agente-de-ia-que-es-extremadamente-proactivo-me-da-miedo"
    }
   ]
  },
