@@ -20,7 +20,6 @@ FUENTES = [
     ('France 24', 'https://www.france24.com/es/rss', 'mundo'),
     ('Noticias ONU', 'https://news.un.org/feed/subscribe/es/news/all/rss.xml', 'mundo'),
     ('El Tiempo', 'https://www.eltiempo.com/rss/colombia.xml', 'mundo'),
-    ('Agencia SINC', 'https://www.agenciasinc.es/feed/rss', None),
     ('Europa Press', 'https://www.europapress.es/rss/rss.aspx?ch=00298', None),
     ('Mongabay', 'https://es.mongabay.com/feed/', None),
     ('NASA', 'https://www.nasa.gov/es/feed/', None),
@@ -124,22 +123,24 @@ def leer(medio, url, tema):
         horas = 48 if tema == 'mundo' else 24 * 7
         if not (cuando and timedelta(hours=-3) < ahora - cuando < timedelta(hours=horas)):
             continue
-        if not enlace.startswith('https://') or not 25 <= len(titulo) <= 130 or len(texto) < 50:
+        if not enlace.startswith('https://') or not 25 <= len(titulo) <= 115 or len(texto) < 50:
+            continue
+        # Los avances pueden tener varios días: «esta noche» ya no sería cierto.
+        if tema != 'mundo' and tiene(r'hoy|esta noche|manana|esta semana', titulo):
             continue
         if tiene(FUERA, titulo) or titulo.endswith('…'):
             continue
         t = tema or next((n for n, p in TEMAS if tiene(p, titulo)), None)
         if not t:
-            print(f'\n   sin tema: {titulo[:90]}', end='')
-        else:
-            n = {'id': re.sub(r'[^a-z0-9]+', '-', plano(titulo)).strip('-')[:60], 'tema': t, 'titulo': titulo.rstrip('.'),
-                 'corto': recorta(texto, 170), 'resumen': recorta(texto, 420), 'ojo': '', 'fuente': medio,
-                 'publicado': cuando.date().isoformat(), 'idioma': 'español', 'url': enlace}
-            if t == 'animales' and tiene(INSECTOS, titulo):
-                n['arte'] = 'polilla'
-            if medio == 'El Tiempo':
-                n['arte'] = 'montes'
-            sale.append(n)
+            continue
+        n = {'id': re.sub(r'[^a-z0-9]+', '-', plano(titulo)).strip('-')[:60], 'tema': t, 'titulo': titulo.rstrip('.'),
+             'corto': recorta(texto, 200), 'resumen': recorta(texto, 420), 'ojo': '', 'fuente': medio,
+             'publicado': cuando.date().isoformat(), 'idioma': 'español', 'url': enlace}
+        if t == 'animales' and tiene(INSECTOS, titulo):
+            n['arte'] = 'polilla'
+        if medio == 'El Tiempo':
+            n['arte'] = 'montes'
+        sale.append(n)
     return sale
 
 
