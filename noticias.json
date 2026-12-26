@@ -1,5 +1,75 @@
 [
  {
+  "fecha": "2026-12-27",
+  "paso": {
+   "titulo": "Escribe a mano tres cosas que quieres hacer hoy",
+   "texto": "Solo tres. Empieza por la más corta."
+  },
+  "noticias": [
+   {
+    "id": "simpatizantes-de-hezbola-retoman-las-protestas-y-bloquean-la",
+    "tema": "mundo",
+    "titulo": "Simpatizantes de Hezbolá retoman las protestas y bloquean la vía al aeropuerto de Beirut",
+    "corto": "Simpatizantes del grupo chií libanés Hezbolá retomaron este sábado 26 de diciembre las movilizaciones y cortaron la carretera que conduce al…",
+    "resumen": "Simpatizantes del grupo chií libanés Hezbolá retomaron este sábado 26 de diciembre las movilizaciones y cortaron la carretera que conduce al aeropuerto internacional de Beirut con escombros y neumáticos en llamas, informó la Agencia Nacional de Noticias libanesa (ANN).",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/medio-oriente/20261226-simpatizantes-de-hezbol%C3%A1-retoman-las-protestas-y-bloquean-la-v%C3%ADa-al-aeropuerto-de-beirut"
+   },
+   {
+    "id": "navidad-en-gaza-deseos-de-paz-y-justicia-para-todos",
+    "tema": "mundo",
+    "titulo": "Navidad en Gaza: deseos de paz y justicia para todos",
+    "corto": "En medio de las difíciles condiciones de vida en la Franja, familias palestinas intentan mantener vivas las tradiciones navideñas con celebraciones sencillas y la esperanza de…",
+    "resumen": "En medio de las difíciles condiciones de vida en la Franja, familias palestinas intentan mantener vivas las tradiciones navideñas con celebraciones sencillas y la esperanza de un futuro mejor para sus hijos. Desde la iglesia de la Sagrada Familia, los fieles recordaron a las víctimas de la guerra y pidieron a la comunidad internacional que actúe para aliviar el sufrimiento de la población.",
+    "ojo": "",
+    "fuente": "Noticias ONU",
+    "publicado": "2026-12-25",
+    "idioma": "español",
+    "url": "https://news.un.org/feed/view/es/story/2026/12/1542335"
+   },
+   {
+    "id": "honor-en-vida-el-artista-bobby-cruz-recibio-escultura-y-maxi",
+    "tema": "mundo",
+    "titulo": "¡Honor en vida! El artista Bobby Cruz recibió escultura y máxima distinción en la Feria de Cali",
+    "corto": "El alcalde Eder le entregó la Cruz de Caballero Sebastián de Belalcázar al maestro y la escultura de Rosana Lombana en el barrio…",
+    "resumen": "El alcalde Eder le entregó la Cruz de Caballero Sebastián de Belalcázar al maestro y la escultura de Rosana Lombana en el barrio Obrero.",
+    "ojo": "",
+    "fuente": "El Tiempo",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.eltiempo.com/colombia/cali/honor-en-vida-el-artista-bobby-cruz-recibio-escultura-y-maxima-distincion-en-la-feria-de-cali-3612039",
+    "arte": "montes"
+   },
+   {
+    "id": "asi-operan-los-creadores-que-utilizan-ia-para-inventar-polem",
+    "tema": "ia",
+    "titulo": "Así operan los creadores que utilizan IA para inventar polémicas sobre celebridades a cambio de unos cuantos clics",
+    "corto": "Las cuentas que se dedican a difundir contenido sensacionalista están intentando sacar provecho de mentiras virales…",
+    "resumen": "Las cuentas que se dedican a difundir contenido sensacionalista están intentando sacar provecho de mentiras virales sobre famosos. Uno de los creadores le ha dicho a WIRED que se siente mal por ello; otro afirma que no es culpa suya que la gente no compruebe los hechos.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-24",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/asi-operan-los-creadores-que-utilizan-ia-para-inventar-polemicas-sobre-celebridades-a-cambio-de-unos-cuantos-clics"
+   },
+   {
+    "id": "google-reconoce-que-su-ia-esta-cambiando-internet-para-mal",
+    "tema": "ia",
+    "titulo": "Google reconoce que su IA está cambiando internet para mal",
+    "corto": "Google reconoció que los buscadores con IA están perjudicando el tráfico de la web.",
+    "resumen": "Google reconoció que los buscadores con IA están perjudicando el tráfico de la web. El gigante tecnológico dijo que cada vez menos usuarios hacen clic en los enlaces originales cuando un buscador con IA les ofrece la respuesta. Las declaraciones ya generaron polémica y provocaron que Google diera marcha atrás y matizara sus afirmaciones. De.",
+    "ojo": "",
+    "fuente": "Hipertextual",
+    "publicado": "2026-12-22",
+    "idioma": "español",
+    "url": "https://hipertextual.com/inteligencia-artificial/google-ia-reduce-trafico-web/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-26",
   "paso": {
    "titulo": "Lee cinco páginas de un libro de papel",
