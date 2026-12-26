@@ -1,12 +1,13 @@
-name: Noticias del día
+name: Edición diaria
 on:
   schedule:
-    - cron: '17 4 * * *'
-    - cron: '43 7 * * *' # segundo intento; no hace nada si ya hay edición
+    # GitHub puede retrasar o saltarse horarios: se intenta cada hora.
+    # Si la edición de hoy ya existe, no hace nada.
+    - cron: '23 3-22 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['robot/**', '.github/workflows/noticias.yml']
+    paths: ['robot/**', '.github/workflows/edicion-diaria.yml']
 permissions:
   contents: write
   pages: write
