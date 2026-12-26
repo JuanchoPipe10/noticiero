@@ -1,5 +1,86 @@
 [
  {
+  "fecha": "2026-12-26",
+  "paso": {
+   "titulo": "Lee cinco páginas de un libro de papel",
+   "texto": "Deja el celular en otra habitación."
+  },
+  "noticias": [
+   {
+    "id": "paraguay-ordena-evacuar-ciudad-de-7-500-habitantes-por-inund",
+    "tema": "mundo",
+    "titulo": "Paraguay ordena evacuar ciudad de 7.500 habitantes por inundaciones",
+    "corto": "Las autoridades disponen de una ventana de 48 horas para sacar a los habitantes de Alberdi antes de que el río Paraguay corte su única vía de acceso.",
+    "resumen": "Las autoridades disponen de una ventana de 48 horas para sacar a los habitantes de Alberdi antes de que el río Paraguay corte su única vía de acceso. En todo el país hay 50.000 evacuados.",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/paraguay-ordena-evacuar-ciudad-de-7-500-habitantes-por-inundaciones/a-80298654?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "al-menos-17-muertos-en-esmeraldas-ecuador-tras-lluvias-inten",
+    "tema": "mundo",
+    "titulo": "Al menos 17 muertos en Esmeraldas, Ecuador, tras lluvias intensas vinculadas a El Niño",
+    "corto": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que…",
+    "resumen": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que comenzaron los registros modernos.",
+    "ojo": "",
+    "fuente": "BBC Mundo",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.bbc.com/mundo/articles/c9622zv2yyd0o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "id": "guerra-en-ucrania-rusia-ataca-kiev-una-hora-despues-de-que-t",
+    "tema": "mundo",
+    "titulo": "Guerra en Ucrania: Rusia ataca Kiev una hora después de que terminara la tregua navideña",
+    "corto": "Menos de una hora después de que finalizara la tregua de Navidad entre Ucrania y Rusia, el viernes por la noche, la capital ucraniana fue…",
+    "resumen": "Menos de una hora después de que finalizara la tregua de Navidad entre Ucrania y Rusia, el viernes por la noche, la capital ucraniana fue alcanzada por misiles que, según las autoridades, causaron daños en centrales eléctricas, la red eléctrica y una estación de bombeo.",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/video/20261226-guerra-en-ucrania-rusia-ataca-kiev-una-hora-despu%C3%A9s-de-que-terminara-la-tregua-navide%C3%B1a"
+   },
+   {
+    "id": "una-falsa-startup-nos-quiere-dar-una-leccion-no-puedes-deleg",
+    "tema": "ia",
+    "titulo": "Una falsa startup nos quiere dar una lección: no puedes delegar tu vida amorosa a la IA",
+    "corto": "Gentlr promete una ruptura \"sin rencor\" con la ayuda de una réplica creada por IA.",
+    "resumen": "Gentlr promete una ruptura \"sin rencor\" con la ayuda de una réplica creada por IA. Se trata de una startup ficticia que promociona una película de terror, pero el futuro que imagina ya está aquí.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/una-falsa-startup-nos-quiere-dar-una-leccion-no-puedes-delegar-tu-vida-amorosa-a-la-ia"
+   },
+   {
+    "id": "europa-lanza-mas-cohetes-que-nunca-en-los-ultimos-anos-su-pr",
+    "tema": "espacio",
+    "titulo": "Europa lanza más cohetes que nunca en los últimos años. Su problema ahora es hacerlo cuando dijo que lo haría",
+    "corto": "A Europa se le da cada vez mejor el negocio de lanzar cohetes.",
+    "resumen": "A Europa se le da cada vez mejor el negocio de lanzar cohetes. Hay más lanzadores europeos y se realizan más despegues al año. Sin embargo, sigue habiendo bastantes problemas para mantener los calendarios de lanzamiento. El aplazamiento de Ariane 6 es un buen ejemplo, no solo porque es la cuarta vez que se retrasa en menos de una semana.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-26",
+    "idioma": "español",
+    "url": "https://www.xataka.com/espacio/europa-lanza-cohetes-que-nunca-ultimos-anos-su-problema-ahora-hacerlo-cuando-dijo-que-haria"
+   },
+   {
+    "id": "anthropic-reconoce-que-no-puede-controlar-del-todo-a-su-ia-y",
+    "tema": "ia",
+    "titulo": "Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos",
+    "corto": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control.",
+    "resumen": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control. Según el informe, los mecanismos de seguridad de la compañía no son suficientemente fiables para impedir que sus agentes de IA actúen sin supervisión humana. Por si esto fuera poco, Anthropic tiene un modelo más avanzado que.",
+    "ojo": "",
+    "fuente": "Hipertextual",
+    "publicado": "2026-12-23",
+    "idioma": "español",
+    "url": "https://hipertextual.com/inteligencia-artificial/anthropic-fallos-seguridad-agentes-ia-informe-metr/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-24",
   "paso": {
    "titulo": "Ordena una sola superficie: la mesa o la silla",
