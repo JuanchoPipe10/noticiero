@@ -1,5 +1,98 @@
 [
  {
+  "fecha": "2026-12-29",
+  "paso": {
+   "titulo": "Baila tres canciones seguidas",
+   "texto": "Son unos 10 minutos de movimiento."
+  },
+  "noticias": [
+   {
+    "id": "trump-bajo-presion-en-ee-uu-por-su-ofensiva-militar-contra-c",
+    "tema": "mundo",
+    "titulo": "Trump, bajo presión en EE. UU. por su ofensiva militar contra Cuba",
+    "corto": "China y Rusia llevan el ataque de Estados Unidos contra Cuba al Consejo de Seguridad de la ONU.",
+    "resumen": "China y Rusia llevan el ataque de Estados Unidos contra Cuba al Consejo de Seguridad de la ONU. Mientras crecen las críticas internacionales, expertos y fuentes de inteligencia cuestionan la amenaza alegada por Trump.",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/trump-bajo-presión-en-ee-uu-por-su-ofensiva-militar-contra-cuba/a-80312351?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "3-posibles-respuestas-de-cuba-al-ataque-de-ee-uu",
+    "tema": "mundo",
+    "titulo": "3 posibles respuestas de Cuba al ataque de EE.UU",
+    "corto": "Según los expertos consultados por BBC Mundo, La Habana tiene escaso margen de maniobra para responder a los bombardeos de Washington.",
+    "resumen": "Según los expertos consultados por BBC Mundo, La Habana tiene escaso margen de maniobra para responder a los bombardeos de Washington.",
+    "ojo": "",
+    "fuente": "BBC Mundo",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.bbc.com/mundo/articles/cv2dd3drjkrwo?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "id": "pedro-velazquez-ee-uu-hizo-una-jugada-para-demostrar-que-tie",
+    "tema": "mundo",
+    "titulo": "Pedro Velázquez: \"EE. UU. hizo una jugada para demostrar que tiene poder sobre Cuba\"",
+    "corto": "El presidente de Estados Unidos, Donald Trump, llevó a cabo este 28 de diciembre un \"ataque de precisión\" contra Cuba.",
+    "resumen": "El presidente de Estados Unidos, Donald Trump, llevó a cabo este 28 de diciembre un \"ataque de precisión\" contra Cuba. Aunque la ofensiva tuvo un amplio alcance contra instalaciones militares y generó reacciones internacionales, no provocó un impacto similar al de la captura del expresidente de Venezuela, Nicolás Maduro, el 3 de enero de 2026. ¿Qué sigue para Trump y su relación con la isla?",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/video/20261229-pedro-vel%C3%A1zquez-ee-uu-hizo-una-jugada-para-demostrar-que-tiene-poder-sobre-cuba"
+   },
+   {
+    "id": "trump-ataco-cuba-por-una-amenaza-de-drones-que-los-expertos-",
+    "tema": "robots",
+    "titulo": "Trump atacó Cuba por una amenaza de drones que los expertos ponen en duda",
+    "corto": "Washington asegura que la isla desarrollaba armas capaces de amenazar su territorio. Las fotos que difundió muestran aparatos pequeños y de corto alcance.",
+    "resumen": "Washington asegura que la isla desarrollaba armas capaces de amenazar su territorio. Las fotos que difundió muestran aparatos pequeños y de corto alcance. El propio Trump reconoció que no halló un plan de ataque declarado.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-28",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/trump-ataco-cuba-por-una-amenaza-de-drones-que-los-expertos-ponen-en-duda"
+   },
+   {
+    "id": "claude-analizo-el-ordenador-de-miles-de-usuarios-sin-avisar-",
+    "tema": "ia",
+    "titulo": "Claude analizó el ordenador de miles de usuarios sin avisar. Ahora Anthropic ha explicado por qué",
+    "corto": "Qué es lo que puede hacer una herramienta como Claude en nuestro ordenador?",
+    "resumen": "Qué es lo que puede hacer una herramienta como Claude en nuestro ordenador? Literalmente, casi cualquier cosa: desde configurar los ajustes de red a desarrollar una app para nuestro teléfono. Como tiene acceso a todo el equipo, siempre que le hayamos dejado, es como ponernos en manos de la herramienta.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.xataka.com/robotica-e-ia/anthropic-retira-vigilante-oculto-claude-admite-que-podia-acceder-a-datos-que-recogio"
+   },
+   {
+    "id": "claude-desactiva-una-funcion-oculta-de-su-app-de-escritorio-",
+    "tema": "ia",
+    "titulo": "Claude desactiva una función oculta de su app de escritorio tras acusaciones de spyware",
+    "corto": "Anthropic se ha visto envuelta en una nueva polémica tras revelarse que las apps de escritorio de Claude recopilaban datos de los ordenadores…",
+    "resumen": "Anthropic se ha visto envuelta en una nueva polémica tras revelarse que las apps de escritorio de Claude recopilaban datos de los ordenadores en los que estaba instalada. Un módulo oculto llamado Umber Finch realizaba cientos de consultas al sistema y generaba reportes con todo tipo de telemetría correspondiente a los equipos en cuestión. Si.",
+    "ojo": "",
+    "fuente": "Hipertextual",
+    "publicado": "2026-12-28",
+    "idioma": "español",
+    "url": "https://hipertextual.com/inteligencia-artificial/anthropic-desactiva-polemica-funcion-umber-finch-apps-escritorio-claude/"
+   },
+   {
+    "id": "los-gusanos-de-arena-de-dune-ya-tienen-su-version-real-un-ro",
+    "tema": "robots",
+    "titulo": "Los gusanos de arena de “Dune” ya tienen su versión real: un robot suizo que excava mientras analiza el suelo",
+    "corto": "Los gusanos de arena de Dune son a la vez el terror y la mayor esperanza de Arrakis, pero también la inspiración de…",
+    "resumen": "Los gusanos de arena de Dune son a la vez el terror y la mayor esperanza de Arrakis, pero también la inspiración de muchos científicos aquí en la Tierra. El último caso es el de un equipo de la ETH Zúrich, cuyo robot inspirado en este monstruo de la ficción es capaz de explorar el subsuelo de lugares en los que es complicado excavar por cualquier motivo.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-28",
+    "idioma": "español",
+    "url": "https://www.xataka.com/magnet/gusanos-arena-dune-tienen-su-version-real-robot-suizo-que-excava-analiza-suelo"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-28",
   "paso": {
    "titulo": "Dibuja algo que tengas delante",
