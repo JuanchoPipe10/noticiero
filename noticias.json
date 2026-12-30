@@ -1,5 +1,98 @@
 [
  {
+  "fecha": "2026-12-30",
+  "paso": {
+   "titulo": "Asómate afuera y busca un ave",
+   "texto": "Fíjate en su forma, su color y cómo se mueve."
+  },
+  "noticias": [
+   {
+    "id": "por-que-a-trump-le-sera-dificil-replicar-en-cuba-el-modelo-d",
+    "tema": "mundo",
+    "titulo": "Por qué a Trump le será difícil replicar en Cuba el modelo de Venezuela",
+    "corto": "La captura de Nicolás Maduro en Venezuela abrió una nueva etapa de presión estadounidense sobre Cuba.",
+    "resumen": "La captura de Nicolás Maduro en Venezuela abrió una nueva etapa de presión estadounidense sobre Cuba. Pero las diferencias políticas, militares e institucionales hacen mucho más difícil que Trump repita con éxito la fórmula venezolana en la isla.",
+    "ojo": "",
+    "fuente": "BBC Mundo",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.bbc.com/mundo/articles/cq0llz3k80rzo?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "id": "espana-el-rey-felipe-vi-encarga-a-feijoo-formar-gobierno-tra",
+    "tema": "mundo",
+    "titulo": "España: el rey Felipe VI encarga a Feijóo formar Gobierno tras las elecciones",
+    "corto": "Alberto Núñez Feijóo buscará convertirse en el próximo presidente del Gobierno español tras recibir el encargo del rey Felipe VI.",
+    "resumen": "Alberto Núñez Feijóo buscará convertirse en el próximo presidente del Gobierno español tras recibir el encargo del rey Felipe VI. El líder del Partido Popular confía en obtener el apoyo de Vox, cuyos votos serían decisivos para su investidura.",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/video/20261229-espa%C3%B1a-el-rey-felipe-vi-encarga-a-feij%C3%B3o-formar-gobierno-tras-las-elecciones"
+   },
+   {
+    "id": "tanto-rusia-como-china-muestran-su-apoyo-a-cuba",
+    "tema": "mundo",
+    "titulo": "Tanto Rusia como China muestran su apoyo a Cuba",
+    "corto": "El presidente cubano, Miguel Díaz-Canel, habló con Vladimir Putin por teléfono y ambos coincidieron en el \"carácter ilegal\" del ataque de Estados Unidos.",
+    "resumen": "El presidente cubano, Miguel Díaz-Canel, habló con Vladimir Putin por teléfono y ambos coincidieron en el \"carácter ilegal\" del ataque de Estados Unidos. El representante chino ante la ONU rechazó \"cualquier injerencia\".",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/tanto-rusia-como-china-muestran-su-apoyo-a-cuba/a-80317028?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "los-perros-tienen-cinco-tipos-de-personalidad-y-la-raza-pesa",
+    "tema": "animales",
+    "titulo": "Los perros tienen cinco tipos de personalidad, y la raza pesa menos de lo que parece",
+    "corto": "Un análisis de más de 7,800 perros domésticos encontró que sus hábitos y respuestas ante distintos estímulos son más útiles para distinguir sus…",
+    "resumen": "Un análisis de más de 7,800 perros domésticos encontró que sus hábitos y respuestas ante distintos estímulos son más útiles para distinguir sus personalidades que características como la raza, la edad o el tamaño.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/los-perros-tienen-cinco-tipos-de-personalidad-y-la-raza-pesa-menos-de-lo-que-parece"
+   },
+   {
+    "id": "google-ha-confirmado-el-robo-de-codigo-de-dos-modelos-de-gem",
+    "tema": "ia",
+    "titulo": "Google ha confirmado el robo de código de dos modelos de Gemini 4. Lo que no ha dicho es cuánto se han llevado",
+    "corto": "Google ha reconocido este martes que un atacante accedió a uno de sus entornos de pruebas en la nube y se llevó código…",
+    "resumen": "Google ha reconocido este martes que un atacante accedió a uno de sus entornos de pruebas en la nube y se llevó código de dos de sus modelos de IA: Gemini 4 Hydrogen y Gemini 4 Carbon. La intrusión se produjo el 24 y el 25 de diciembre, según la notificación que Alphabet, su matriz, ha remitido a la SEC, el regulador bursátil estadounidense. Qué ha pasado.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://www.xataka.com/seguridad/google-ha-confirmado-robo-codigo-dos-modelos-gemini-4-que-no-ha-dicho-cuanto-se-han-llevado"
+   },
+   {
+    "id": "cientificos-crean-un-robot-que-usa-algas-vivas-para-moverse-",
+    "tema": "robots",
+    "titulo": "Científicos crean un robot que usa algas vivas para moverse sin motores ni baterías",
+    "corto": "Un equipo de investigación de los Países Bajos ha desarrollado un brazo robótico flexible que funciona mediante la luz.",
+    "resumen": "Un equipo de investigación de los Países Bajos ha desarrollado un brazo robótico flexible que funciona mediante la luz. La clave reside en la fotosíntesis y la respiración de las microalgas.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/cientificos-crean-un-robot-que-usa-algas-vivas-para-moverse-sin-motores-ni-baterias"
+   },
+   {
+    "id": "pronto-podras-chatear-con-gemini-desde-el-movil-sin-tener-in",
+    "tema": "ia",
+    "titulo": "Pronto podrás chatear con Gemini desde el móvil sin tener internet",
+    "corto": "Google prepara una función que te permitirá chatear con Gemini desde la app oficial incluso aunque te quedes sin internet.",
+    "resumen": "Google prepara una función que te permitirá chatear con Gemini desde la app oficial incluso aunque te quedes sin internet. Esta característica todavía no se encuentra disponible para el común de los usuarios, aunque Android Authority la encontró en el código de la aplicación de Google para Android. Según reporta el citado medio, Google va.",
+    "ojo": "",
+    "fuente": "Hipertextual",
+    "publicado": "2026-12-29",
+    "idioma": "español",
+    "url": "https://hipertextual.com/inteligencia-artificial/pronto-podras-chatear-con-gemini-desde-el-movil-sin-tener-internet/"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-29",
   "paso": {
    "titulo": "Baila tres canciones seguidas",
