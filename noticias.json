@@ -1,5 +1,99 @@
 [
  {
+  "fecha": "2026-12-31",
+  "paso": {
+   "titulo": "Ventila tu cuarto y tiende la cama",
+   "texto": "Aire nuevo y una cosa terminada."
+  },
+  "noticias": [
+   {
+    "id": "comienza-tregua-entre-rusia-y-ucrania-marcada-por-ataques-pr",
+    "tema": "mundo",
+    "titulo": "Comienza tregua entre Rusia y Ucrania marcada por ataques previos",
+    "corto": "Al igual que el primer cese de hostilidades, que se dio los días 24 y 25 de diciembre, la actual tregua, que sigue a una jornada de intensos bombardeos entre Moscú…",
+    "resumen": "Al igual que el primer cese de hostilidades, que se dio los días 24 y 25 de diciembre, la actual tregua, que sigue a una jornada de intensos bombardeos entre Moscú y Kiev, tendrá una duración de 48 horas.",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/comienza-tregua-entre-rusia-y-ucrania-marcada-por-ataques-previos/a-80323505?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "irak-20-anos-despues-de-la-ejecucion-de-saddam-hussein-que-h",
+    "tema": "mundo",
+    "titulo": "Irak, 20 años después de la ejecución de Saddam Hussein: ¿qué ha cambiado?",
+    "corto": "A 20 años de la ejecución de Saddam Hussein, Irak sigue enfrentando importantes desafíos políticos, económicos y sociales.",
+    "resumen": "A 20 años de la ejecución de Saddam Hussein, Irak sigue enfrentando importantes desafíos políticos, económicos y sociales. Pese a los avances democráticos tras la caída de su régimen en 2003, la corrupción, el desempleo juvenil, las deficiencias en los servicios públicos y el desplazamiento de población persisten.",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/video/20261230-irak-20-a%C3%B1os-despu%C3%A9s-de-la-ejecuci%C3%B3n-de-saddam-hussein-qu%C3%A9-ha-cambiado"
+   },
+   {
+    "id": "camaras-captaron-a-sujeto-que-robo-una-billetera-con-650-000",
+    "tema": "mundo",
+    "titulo": "Cámaras captaron a sujeto que robó una billetera con $650.000 en un negocio de Barranquilla",
+    "corto": "El hombre llegó al establecimiento y, en medio del movimiento habitual del negocio, encontró la oportunidad para cometer el hurto.",
+    "resumen": "El hombre llegó al establecimiento y, en medio del movimiento habitual del negocio, encontró la oportunidad para cometer el hurto.",
+    "ojo": "",
+    "fuente": "El Tiempo",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.eltiempo.com/colombia/otras-ciudades/camaras-captaron-a-sujeto-que-robo-una-billetera-con-650-000-en-un-negocio-de-barranquilla-3612866",
+    "arte": "montes"
+   },
+   {
+    "id": "cuidar-de-un-familiar-puede-convertirse-en-un-segundo-trabaj",
+    "tema": "ia",
+    "titulo": "Cuidar de un familiar puede convertirse en un segundo trabajo. La IA promete aliviar esa carga",
+    "corto": "Las apps y plataformas que ayudan a los cuidadores familiares a gestionar las necesidades de sus seres queridos son cada vez más…",
+    "resumen": "Las apps y plataformas que ayudan a los cuidadores familiares a gestionar las necesidades de sus seres queridos son cada vez más eficaces, pero hay una cuestión más amplia que sigue sin resolverse.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/cuidar-de-un-familiar-puede-convertirse-en-un-segundo-trabajo-la-ia-promete-aliviar-esa-carga"
+   },
+   {
+    "id": "la-fcc-modifica-las-normas-de-starmind-para-complacer-a-spac",
+    "tema": "espacio",
+    "titulo": "La FCC modifica las normas de Starmind para complacer a SpaceX y desoye las protestas por riesgo ambiental",
+    "corto": "Hace poco más de un mes que SpaceX recibió luz verde de la Comisión Federal de Comunicaciones (FCC) de Estados Unidos para…",
+    "resumen": "Hace poco más de un mes que SpaceX recibió luz verde de la Comisión Federal de Comunicaciones (FCC) de Estados Unidos para desplegar su constelación Starmind y ya está pidiendo algunas modificaciones.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.xataka.com/espacio/fcc-modifica-normas-starmind-para-complacer-a-spacex-desoye-protestas-riesgo-ambiental"
+   },
+   {
+    "id": "unos-cientificos-querian-entender-el-ronroneo-de-los-gatos-a",
+    "tema": "animales",
+    "titulo": "Unos científicos querían entender el ronroneo de los gatos, así que lo han convertido en matemáticas",
+    "corto": "El ronroneo de los gatos es un sonido tan relajante como enigmático.",
+    "resumen": "El ronroneo de los gatos es un sonido tan relajante como enigmático. Normalmente, los felinos lo emiten como respuesta a un estímulo agradable, como una caricia, o incómodo, como algo que les genera dolor, pero cuando este termina tarda un poco en desaparecer. A veces esto es bueno para todos. Los humanos que lo escuchan quedan hipnotizados y el gato parece estar tranquilo.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.xataka.com/magnet/unos-cientificos-querian-entender-ronroneo-gatos-asi-que-han-convertido-matematicas"
+   },
+   {
+    "id": "alexandr-wang-jefe-de-ia-de-meta-la-ia-va-a-ser-sin-duda-mej",
+    "tema": "ia",
+    "titulo": "Alexandr Wang, jefe de IA de Meta: \"La IA va a ser, sin duda, mejor que los humanos creando empresas\"",
+    "corto": "Alexandr Wang, director de IA de Meta, dijo el pasado verano ante un grupo de fundadores de startups que la inteligencia…",
+    "resumen": "Alexandr Wang, director de IA de Meta, dijo el pasado verano ante un grupo de fundadores de startups que la inteligencia artificial acabará siendo mejor que las personas creando empresas, en un tono pasado de rosca: “Somos unos auténticos idiotas. Los humanos somos tan estúpidos.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-30",
+    "idioma": "español",
+    "url": "https://www.xataka.com/robotica-e-ia/alexandr-wang-jefe-ia-meta-ia-va-a-ser-duda-mejor-que-humanos-creando-empresas"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-30",
   "paso": {
    "titulo": "Asómate afuera y busca un ave",
@@ -519,123 +613,6 @@
     "publicado": "2026-12-23",
     "idioma": "español",
     "url": "https://es.wired.com/articulos/probe-hermes-un-agente-de-ia-que-es-extremadamente-proactivo-me-da-miedo"
-   }
-  ]
- },
- {
-  "fecha": "2026-12-23",
-  "paso": {
-   "titulo": "Camina o corre 10 minutos, sin celular en la mano",
-   "texto": "Anil Menon corrió 42 kilómetros atado a una cinta en el espacio. A ti te alcanza con la calle de tu casa."
-  },
-  "noticias": [
-   {
-    "id": "treguas-navidad",
-    "tema": "mundo",
-    "titulo": "Rusia y Ucrania acordaron tres treguas para estas fiestas",
-    "resumen": "Las negociaron con mediación de Estados Unidos: del 24 al 26 de diciembre, del 31 de diciembre al 2 de enero y del 6 al 8 de enero. La primera empieza la noche del 23, a las 22:01 de Alemania. Horas antes, ataques rusos mataron a dos personas en Kiev y a cuatro en el sur de Ucrania.",
-    "ojo": "Son pausas cortas, no un acuerdo de paz. La guerra lleva casi cinco años.",
-    "fuente": "AFP, en Yahoo Noticias",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "min": 3,
-    "url": "https://es-us.noticias.yahoo.com/rusia-ataca-kiev-misiles-horas-103230754.html",
-    "arte": "paloma",
-    "corto": "La primera empieza la noche del 23 de diciembre. Son pausas cortas, no un acuerdo de paz."
-   },
-   {
-    "id": "onu-interina",
-    "tema": "mundo",
-    "titulo": "La ONU no logra elegir a su próximo jefe y propone una interina",
-    "resumen": "António Guterres termina el 31 de diciembre. El Consejo de Seguridad recomendó a Catherine Pollard, de Guyana, para dirigir la ONU de forma provisional del 1 de enero al 28 de febrero de 2027.",
-    "ojo": "Falta que la apruebe la Asamblea General, donde están los 193 países. Ella no podrá ser candidata al cargo definitivo.",
-    "fuente": "Noticias ONU",
-    "publicado": "2026-12-21",
-    "idioma": "inglés",
-    "min": 1,
-    "url": "https://news.un.org/en/story/2026/12/1169042",
-    "arte": "edificio",
-    "corto": "Catherine Pollard, de Guyana, la dirigiría en enero y febrero. Falta que la aprueben los 193 países."
-   },
-   {
-    "id": "colombia-22dic",
-    "tema": "mundo",
-    "titulo": "Colombia: soldados heridos por un dron y dudas sobre una lancha",
-    "resumen": "Tres soldados fueron heridos en un ataque con dron en Segovia, Antioquia, y están estables. En el Pacífico, Estados Unidos dice que atacó una lancha del narcotráfico, mientras la Armada colombiana habla de tres pescadores náufragos rescatados, sin mencionar un ataque.",
-    "ojo": "Las dos versiones sobre la lancha no coinciden, y todavía no está claro qué pasó.",
-    "fuente": "La Silla Vacía",
-    "publicado": "2026-12-22",
-    "idioma": "español",
-    "min": 3,
-    "url": "https://www.lasillavacia.com/en-vivo/duerma-informado-con-las-claves-de-este-22-de-diciembre-de-2026/",
-    "arte": "montes",
-    "corto": "Tres soldados están estables tras un ataque en Antioquia. En el Pacífico, Estados Unidos y la Armada cuentan versiones distintas."
-   },
-   {
-    "id": "starship-16",
-    "tema": "espacio",
-    "titulo": "Un cohete entero volvió a su torre, y lo atraparon en el aire",
-    "resumen": "Pasó el 21 y el 22 de diciembre. La torre de SpaceX en Texas atrapó con sus brazos mecánicos las dos partes de Starship: primero el propulsor y, tras más de 21 horas en órbita, la nave. Es la primera vez que un cohete orbital se recupera completo.",
-    "ojo": "Para ir a la Luna todavía falta pasar combustible de una nave a otra en órbita, y eso no se ha demostrado.",
-    "fuente": "SpacePolicyOnline",
-    "publicado": "2026-12-22",
-    "idioma": "inglés",
-    "min": 4,
-    "url": "https://spacepolicyonline.com/news/starship-demonstrates-full-reusability-on-flight-16/",
-    "corto": "La torre de SpaceX atrapó con brazos mecánicos las dos partes de Starship. Es la primera vez que se recupera un cohete orbital completo."
-   },
-   {
-    "id": "dron-polilla",
-    "arte": "polilla",
-    "tema": "animales",
-    "titulo": "Un dron que huele con antenas de polilla",
-    "resumen": "En la Universidad de Tokio montaron en un dron antenas reales de polillas de la seda. Lleva una a cada lado y sabe de dónde viene el olor según cuál lo detecta primero. Todo se calcula dentro del propio dron.",
-    "ojo": "Es una prueba de concepto en interiores, con un olor bastante fuerte. Las antenas se le quitan al insecto.",
-    "fuente": "IEEE Spectrum",
-    "publicado": "2026-12-06",
-    "idioma": "inglés",
-    "min": 4,
-    "url": "https://spectrum.ieee.org/moth-antenna-detector-drone",
-    "corto": "Lleva una antena real a cada lado y así sabe de dónde viene el olor. Por ahora solo se probó en interiores."
-   },
-   {
-    "id": "ia-matematicas",
-    "tema": "ia",
-    "titulo": "El avance del año según Science: la IA que hace matemáticas",
-    "resumen": "La revista Science eligió el impacto de la IA en las matemáticas como el avance de 2026. El caso más sonado es una demostración de la hipótesis de Riemann, un problema de 167 años, escrita en 17 millones de líneas de código.",
-    "ojo": "Según el artículo, un programa verificó la demostración, pero aún no hay una versión que un humano pueda leer. El comunicado de Science solo dice que «al parecer» se resolvió. La hizo un matemático de Anthropic, la empresa que creó a Claude, que es quien te escribe este noticiero.",
-    "fuente": "Interesting Engineering",
-    "publicado": "2026-12-20",
-    "idioma": "inglés",
-    "min": 4,
-    "url": "https://interestingengineering.com/ai-robotics/science-breakthrough-ai-mathematics-riemann-hypothesis",
-    "corto": "Destaca una posible demostración de la hipótesis de Riemann, un problema de 167 años. Ningún humano puede leerla todavía."
-   },
-   {
-    "id": "perro-alpes",
-    "tema": "robots",
-    "titulo": "Un perro robot caminó 10 kilómetros por los Alpes casi solo",
-    "resumen": "Es de la ETH de Zúrich, con Apple. Recorrió senderos cerca de Zermatt y fue autónomo cerca del 97 % del tiempo. Una IA que entiende imágenes y texto elige por dónde ir, y otra mueve las patas.",
-    "ojo": "Solo se probó de día y con buena visibilidad, y necesita internet. No distingue hielo ni barro profundo.",
-    "fuente": "Infobae",
-    "publicado": "2026-12-11",
-    "idioma": "español",
-    "min": 5,
-    "url": "https://www.infobae.com/tecno/2026/12/11/un-robot-cuadrupedo-recorrio-10-km-por-los-alpes-suizos-de-forma-casi-autonoma-gracias-a-la-ia/",
-    "corto": "Lo hizo la ETH de Zúrich. Eligió el camino por su cuenta cerca del 97 % del tiempo."
-   },
-   {
-    "id": "maraton-espacio",
-    "tema": "espacio",
-    "titulo": "Un astronauta corrió una maratón sin salir de la estación espacial",
-    "resumen": "Anil Menon corrió la maratón de Memphis en una cinta, a unos 390 kilómetros de altura. Tardó 3 horas y 47 minutos, sujeto al suelo con un arnés y cuerdas elásticas. Es la tercera persona que lo logra en órbita.",
-    "ojo": "",
-    "fuente": "Smithsonian Magazine",
-    "publicado": "2026-12-07",
-    "idioma": "inglés",
-    "min": 5,
-    "url": "https://www.smithsonianmag.com/smart-news/an-astronaut-in-space-just-ran-an-earth-based-marathon-by-strapping-himself-to-a-treadmill-aboard-the-international-space-station-180989993/",
-    "corto": "Anil Menon corrió 42 kilómetros en una cinta, sujeto con un arnés, en 3 horas y 47 minutos."
    }
   ]
  }
