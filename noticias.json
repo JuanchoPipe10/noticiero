@@ -1,5 +1,62 @@
 [
  {
+  "fecha": "2027-01-01",
+  "paso": {
+   "titulo": "Habla 10 minutos con alguien, sin pantalla",
+   "texto": "Cuéntale la noticia que más te sorprendió."
+  },
+  "noticias": [
+   {
+    "id": "alemania-celebra-la-llegada-del-ano-nuevo-2027",
+    "tema": "mundo",
+    "titulo": "Alemania celebra la llegada del Año Nuevo 2027",
+    "corto": "Berlín acoge de nuevo un gran evento en la Puerta de Brandeburgo que será retransmitido por televisión.",
+    "resumen": "Berlín acoge de nuevo un gran evento en la Puerta de Brandeburgo que será retransmitido por televisión.",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2026-12-31",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/alemania-celebra-la-llegada-del-año-nuevo-2027/a-80328337?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "bbc-mundo-en-cuba-como-encontre-mi-pais-luego-del-ataque-de-",
+    "tema": "mundo",
+    "titulo": "BBC Mundo en Cuba: \"Cómo encontré mi país luego del ataque de EE.UU.\"",
+    "corto": "José Carlos Cueto, corresponsal de BBC Mundo, llegó a Cuba poco después del ataque de EE.UU.",
+    "resumen": "José Carlos Cueto, corresponsal de BBC Mundo, llegó a Cuba poco después del ataque de EE.UU. Cuenta sus impresiones y las reacciones de cubanos en un cambio de año atípico.",
+    "ojo": "",
+    "fuente": "BBC Mundo",
+    "publicado": "2026-12-31",
+    "idioma": "español",
+    "url": "https://www.bbc.com/mundo/watch/crz66dz1d4g9o?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "id": "inteligencia-israeli-y-llamado-a-la-resistencia-en-visperas-",
+    "tema": "mundo",
+    "titulo": "Inteligencia israelí y llamado a la resistencia: en vísperas del aniversario de la Revolución, Cuba sigue revuelta",
+    "corto": "El presidente estadounidense Donald Trump confirmó en una entrevista con ‘NBC News’ que recibió datos de…",
+    "resumen": "El presidente estadounidense Donald Trump confirmó en una entrevista con ‘NBC News’ que recibió datos de inteligencia de Israel sobre un supuesto plan para atacar su finca de Mar-a-Lago desde La Habana. Mientras tanto, el líder norcoreano Kim Jong-Un ha animado a Cuba defender su soberanía, y el mandatario Miguel Díaz-Canel abre una puerta a la resolución a través del diálogo.",
+    "ojo": "",
+    "fuente": "France 24",
+    "publicado": "2026-12-31",
+    "idioma": "español",
+    "url": "https://www.france24.com/es/am%C3%A9rica-latina/20261231-inteligencia-israel%C3%AD-y-llamado-a-la-resistencia-en-v%C3%ADsperas-del-aniversario-de-la-revoluci%C3%B3n-cuba-sigue-revuelta"
+   },
+   {
+    "id": "gmv-seguira-vigilando-la-basura-espacial-desde-torrejon-nadi",
+    "tema": "espacio",
+    "titulo": "GMV seguirá vigilando la basura espacial desde Torrejón: nadie más se ha presentado al concurso",
+    "corto": "Se habla mucho de los centros de vigilancia de objetos cercanos a la Tierra (NEOs), que se encargan de controlar posibles objetos…",
+    "resumen": "Se habla mucho de los centros de vigilancia de objetos cercanos a la Tierra (NEOs), que se encargan de controlar posibles objetos celestes cuya trayectoria se acerque peligrosamente a nuestro planeta. Pero los NEOs no son lo único que es necesario vigilar. La basura espacial también puede convertirse en un peligro, tanto por posibles colisiones en órbita como por reentradas descontroladas en la Tierra.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2026-12-31",
+    "idioma": "español",
+    "url": "https://www.xataka.com/espacio/gmv-seguira-vigilando-basura-espacial-torrejon-nadie-se-ha-presentado-al-concurso"
+   }
+  ]
+ },
+ {
   "fecha": "2026-12-31",
   "paso": {
    "titulo": "Ventila tu cuarto y tiende la cama",
@@ -508,111 +565,6 @@
     "publicado": "2026-12-23",
     "idioma": "español",
     "url": "https://hipertextual.com/inteligencia-artificial/anthropic-fallos-seguridad-agentes-ia-informe-metr/"
-   }
-  ]
- },
- {
-  "fecha": "2026-12-24",
-  "paso": {
-   "titulo": "Ordena una sola superficie: la mesa o la silla",
-   "texto": "Diez minutos bastan. Para cuando termine el tiempo."
-  },
-  "noticias": [
-   {
-    "id": "catherine-pollard-ratificada-como-secretaria-general-interin",
-    "tema": "mundo",
-    "titulo": "Catherine Pollard, ratificada como secretaria general interina de ONU",
-    "corto": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que…",
-    "resumen": "La guyanesa se comprometió a garantizar la estabilidad y el funcionamiento de la organización durante los dos meses de su mandato interino y aseguró que ejercerá sus responsabilidades con \"prudencia y moderación\".",
-    "ojo": "",
-    "fuente": "DW",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://www.dw.com/es/catherine-pollard-ratificada-como-secretaria-general-interina-de-onu/a-80290208?maca=spa-rss-sp-top-547-xml-mrss"
-   },
-   {
-    "id": "la-nueva-represa-para-salvar-el-canal-de-panama-que-desplaza",
-    "tema": "mundo",
-    "titulo": "La nueva represa para salvar el Canal de Panamá que desplazará a cientos de familias",
-    "corto": "Las sequías amenazan las operaciones del Canal de Panamá, clave para el comercio mundial.",
-    "resumen": "Las sequías amenazan las operaciones del Canal de Panamá, clave para el comercio mundial. Un megaproyecto busca solucionar el problema, pero podría cambiar para siempre la vida de miles de personas que ya enfrentan dificultades económicas.",
-    "ojo": "",
-    "fuente": "BBC Mundo",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://www.bbc.com/mundo/watch/crd66qd5xp35o?at_medium=RSS&at_campaign=rss"
-   },
-   {
-    "id": "el-nino-golpea-america-latina-graves-inundaciones-en-paragua",
-    "tema": "mundo",
-    "titulo": "El Niño golpea América Latina: graves inundaciones en Paraguay y ley de alivio financiero en Ecuador",
-    "corto": "El fenómeno de El Niño ha causado estragos en América Latina.",
-    "resumen": "El fenómeno de El Niño ha causado estragos en América Latina. En Paraguay, las intensas lluvias ocasionaron inundaciones que afectaron a miles de familias, y el Gobierno declaró la \"catástrofe climática\". Por su parte, en Ecuador, la Asamblea Nacional aprobó la ley de alivio financiero para las personas afectadas por el fenómeno. Bolivia y Perú también se han visto golpeados por fuertes conflagraciones.",
-    "ojo": "",
-    "fuente": "France 24",
-    "publicado": "2026-12-24",
-    "idioma": "español",
-    "url": "https://www.france24.com/es/video/20261224-el-ni%C3%B1o-golpea-am%C3%A9rica-latina-graves-inundaciones-en-paraguay-y-ley-de-alivio-financiero-en-ecuador"
-   },
-   {
-    "id": "yang-mills-pvsnp-y-la-conjetura-de-hodge-problemas-del-milen",
-    "tema": "ia",
-    "titulo": "Yang-Mills, PvsNP y la conjetura de Hodge, Problemas del Milenio para los que la IA aún no ha presentado soluciones",
-    "corto": "OpenAI ha presentado este año soluciones a dos Problemas del Milenio (las ecuaciones de Navier-Stokes y la…",
-    "resumen": "OpenAI ha presentado este año soluciones a dos Problemas del Milenio (las ecuaciones de Navier-Stokes y la conjetura de Birch y Swinnerton-Dyer), mientras que Anthropic anunció su solución a la Hipótesis de Riemann, por lo que, de confirmarse que estas soluciones son válidas, quedarían tres Problemas del Milenio por resolver de los siete propuestos por el Instituto Clay de Matemáticas.",
-    "ojo": "",
-    "fuente": "Europa Press",
-    "publicado": "2026-12-21",
-    "idioma": "español",
-    "url": "https://www.europapress.es/ciencia/noticia-yan-mills-pvsnp-conjetura-hodge-problemas-milenio-ia-aun-no-presentado-soluciones-20261221141909.html"
-   },
-   {
-    "id": "la-nasa-ha-mirado-la-tierra-como-lo-harian-unos-extraterrest",
-    "tema": "espacio",
-    "titulo": "La NASA ha mirado la Tierra como lo harían unos extraterrestres, y el reflejo del mar nos delata",
-    "corto": "¿Qué verían los extraterrestres si dirigiesen sus telescopios hacia nosotros?",
-    "resumen": "¿Qué verían los extraterrestres si dirigiesen sus telescopios hacia nosotros? Esta pregunta es similar a la que se hicieron recientemente los científicos de la NASA que trabajan con OSIRIS-APEX, la “segunda vida” de OSIRIS-REx, la sonda que en 2020 recogió muestras del asteroide Bennu y las trajo a la Tierra en 2023.",
-    "ojo": "",
-    "fuente": "Xataka",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://www.xataka.com/espacio/nasa-ha-mirado-tierra-como-harian-unos-extraterrestres-reflejo-mar-nos-delata"
-   },
-   {
-    "id": "un-elefante-de-hace-2-6-millones-de-anos-revela-un-momento-c",
-    "tema": "animales",
-    "titulo": "Un elefante de hace 2.6 millones de años revela un momento clave en la historia de la tecnología humana",
-    "corto": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros…",
-    "resumen": "Cuatro marcas en una costilla y cientos de herramientas de piedra permitieron a los arqueólogos reconstruir cómo los primeros homininos aprovecharon la carne de un elefante gigantesco hace 2.6 millones de años.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-19",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/un-elefante-de-hace-26-millones-de-anos-revela-un-momento-clave-en-la-historia-de-la-tecnologia-humana"
-   },
-   {
-    "id": "aston-martin-rompio-su-acuerdo-de-f1-con-un-fabricante-de-dr",
-    "tema": "robots",
-    "titulo": "Aston Martin rompió su acuerdo de F1 con un fabricante de drones militares tras revelarse sus vínculos con Israel",
-    "corto": "En redes sociales, la colaboración de Aston Martin con Ondas se convirtió en un asunto serio.",
-    "resumen": "En redes sociales, la colaboración de Aston Martin con Ondas se convirtió en un asunto serio. El acuerdo prometía un intercambio de conocimientos de ingeniería, pero, mientras tanto, el fabricante de drones ampliaba sus operaciones en el sector de defensa israelí.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-17",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/aston-martin-rompio-su-acuerdo-de-f1-con-un-fabricante-de-drones-militares-tras-revelarse-sus-vinculos-con-israel"
-   },
-   {
-    "id": "probe-hermes-un-agente-de-ia-que-es-extremadamente-proactivo",
-    "tema": "ia",
-    "titulo": "Probé Hermes, un agente de IA que es extremadamente proactivo (me da miedo)",
-    "corto": "Los agentes de IA se están volviendo increíblemente inteligentes y muy capaces. Ahora quiero deshacerme de ellos.",
-    "resumen": "Los agentes de IA se están volviendo increíblemente inteligentes y muy capaces. Ahora quiero deshacerme de ellos.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/probe-hermes-un-agente-de-ia-que-es-extremadamente-proactivo-me-da-miedo"
    }
   ]
  }
