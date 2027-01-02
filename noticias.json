@@ -1,5 +1,86 @@
 [
  {
+  "fecha": "2027-01-02",
+  "paso": {
+   "titulo": "Sube y baja escaleras a tu ritmo",
+   "texto": "Descansa cuando lo necesites."
+  },
+  "noticias": [
+   {
+    "id": "estados-unidos-e-israel-reanudan-bombardeos-a-gran-escala-co",
+    "tema": "mundo",
+    "titulo": "Estados Unidos e Israel reanudan bombardeos a gran escala contra Irán",
+    "corto": "El mandatario Donald Trump amenazó con \"aniquilar\" la economía de Irán, que ya anunció una respuesta \"contundente y decisiva\" a los ataques.",
+    "resumen": "El mandatario Donald Trump amenazó con \"aniquilar\" la economía de Irán, que ya anunció una respuesta \"contundente y decisiva\" a los ataques.",
+    "ojo": "",
+    "fuente": "DW",
+    "publicado": "2027-01-01",
+    "idioma": "español",
+    "url": "https://www.dw.com/es/estados-unidos-e-israel-reanudan-bombardeos-a-gran-escala-contra-irán/a-80333194?maca=spa-rss-sp-top-547-xml-mrss"
+   },
+   {
+    "id": "ee-uu-e-israel-lanzan-nuevos-ataques-contra-iran-con-explosi",
+    "tema": "mundo",
+    "titulo": "EE.UU. e Israel lanzan nuevos ataques contra Irán con explosiones en Teherán y otras ciudades",
+    "corto": "Una de las explosiones se registró en Isfahan, donde Irán mantiene instalaciones nucleares.",
+    "resumen": "Una de las explosiones se registró en Isfahan, donde Irán mantiene instalaciones nucleares.",
+    "ojo": "",
+    "fuente": "BBC Mundo",
+    "publicado": "2027-01-01",
+    "idioma": "español",
+    "url": "https://www.bbc.com/mundo/articles/cwrkk2zzvnyzo?at_medium=RSS&at_campaign=rss"
+   },
+   {
+    "id": "12-razones-para-ser-optimistas-sobre-la-salud-mundial-en-202",
+    "tema": "mundo",
+    "titulo": "12 razones para ser optimistas sobre la salud mundial en 2027",
+    "corto": "Pese a los conflictos, los desastres y las dificultades de financiación que siguen afectando al sector de la salud en todo el mundo, en 2026 se lograron importantes…",
+    "resumen": "Pese a los conflictos, los desastres y las dificultades de financiación que siguen afectando al sector de la salud en todo el mundo, en 2026 se lograron importantes avances en la prevención y el tratamiento de enfermedades, que permitieron salvar vidas y fortalecer los sistemas sanitarios, destacó la Organización Mundial de la Salud (OMS).",
+    "ojo": "",
+    "fuente": "Noticias ONU",
+    "publicado": "2026-12-31",
+    "idioma": "español",
+    "url": "https://news.un.org/feed/view/es/story/2026/12/1542345"
+   },
+   {
+    "id": "tememos-que-la-ia-nos-trate-como-nosotros-hemos-tratado-al-m",
+    "tema": "ia",
+    "titulo": "Tememos que la IA nos trate como nosotros hemos tratado al mundo durante siglos",
+    "corto": "La posibilidad de que una superinteligencia considere prescindible a la humanidad nos aterra.",
+    "resumen": "La posibilidad de que una superinteligencia considere prescindible a la humanidad nos aterra. Pero ¿qué revela ese miedo sobre nuestra relación histórica con otros seres humanos y con el planeta?",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2027-01-01",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/tememos-que-la-ia-nos-trate-como-nosotros-hemos-tratado-al-mundo-durante-siglos"
+   },
+   {
+    "id": "hay-quien-paga-para-que-le-saquen-al-perro-en-china-tambien-",
+    "tema": "animales",
+    "titulo": "Hay quien paga para que le saquen al perro. En China también hay gente ahora que paga para sacarle el perro a otro",
+    "corto": "Seguro que estás familiarizado con la figura del paseador de perros.",
+    "resumen": "Seguro que estás familiarizado con la figura del paseador de perros. Es toda una profesión y en España existen incluso plataformas que conectan a estos trabajadores con los dueños de las mascotas, permitiendo a estos últimos saber muy bien en manos de quién las dejan. Al fin y al cabo, no todo el mundo dispone del tiempo necesario para sacar a su compañero de cuatro patas.",
+    "ojo": "",
+    "fuente": "Xataka",
+    "publicado": "2027-01-01",
+    "idioma": "español",
+    "url": "https://www.xataka.com/magnet/hay-quien-paga-le-saquen-al-perro-china-tambien-hay-gente-paga-para-sacarle-perro-a-otro"
+   },
+   {
+    "id": "estos-terapeutas-de-pareja-creen-que-la-ia-puede-ayudar-a-re",
+    "tema": "ia",
+    "titulo": "Estos terapeutas de pareja creen que la IA puede ayudar a resolver tu crisis de pareja",
+    "corto": "Un número cada vez mayor de profesionales de la salud mental cree que, con la orientación adecuada, la IA puede ayudar a las personas a superar…",
+    "resumen": "Un número cada vez mayor de profesionales de la salud mental cree que, con la orientación adecuada, la IA puede ayudar a las personas a superar problemas de pareja, aunque el tema siga siendo objeto de controversia.",
+    "ojo": "",
+    "fuente": "WIRED",
+    "publicado": "2027-01-01",
+    "idioma": "español",
+    "url": "https://es.wired.com/articulos/estos-terapeutas-de-pareja-creen-que-la-ia-puede-ayudar-a-resolver-tu-crisis-de-pareja"
+   }
+  ]
+ },
+ {
   "fecha": "2027-01-01",
   "paso": {
    "titulo": "Habla 10 minutos con alguien, sin pantalla",
@@ -484,87 +565,6 @@
     "publicado": "2026-12-22",
     "idioma": "español",
     "url": "https://hipertextual.com/inteligencia-artificial/google-ia-reduce-trafico-web/"
-   }
-  ]
- },
- {
-  "fecha": "2026-12-26",
-  "paso": {
-   "titulo": "Lee cinco páginas de un libro de papel",
-   "texto": "Deja el celular en otra habitación."
-  },
-  "noticias": [
-   {
-    "id": "paraguay-ordena-evacuar-ciudad-de-7-500-habitantes-por-inund",
-    "tema": "mundo",
-    "titulo": "Paraguay ordena evacuar ciudad de 7.500 habitantes por inundaciones",
-    "corto": "Las autoridades disponen de una ventana de 48 horas para sacar a los habitantes de Alberdi antes de que el río Paraguay corte su única vía de acceso.",
-    "resumen": "Las autoridades disponen de una ventana de 48 horas para sacar a los habitantes de Alberdi antes de que el río Paraguay corte su única vía de acceso. En todo el país hay 50.000 evacuados.",
-    "ojo": "",
-    "fuente": "DW",
-    "publicado": "2026-12-26",
-    "idioma": "español",
-    "url": "https://www.dw.com/es/paraguay-ordena-evacuar-ciudad-de-7-500-habitantes-por-inundaciones/a-80298654?maca=spa-rss-sp-top-547-xml-mrss"
-   },
-   {
-    "id": "al-menos-17-muertos-en-esmeraldas-ecuador-tras-lluvias-inten",
-    "tema": "mundo",
-    "titulo": "Al menos 17 muertos en Esmeraldas, Ecuador, tras lluvias intensas vinculadas a El Niño",
-    "corto": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que…",
-    "resumen": "Las lluvias torrenciales se han relacionado al fenómeno climático El Niño que, de acuerdo con los expertos, es el más fuerte desde que comenzaron los registros modernos.",
-    "ojo": "",
-    "fuente": "BBC Mundo",
-    "publicado": "2026-12-26",
-    "idioma": "español",
-    "url": "https://www.bbc.com/mundo/articles/c9622zv2yyd0o?at_medium=RSS&at_campaign=rss"
-   },
-   {
-    "id": "guerra-en-ucrania-rusia-ataca-kiev-una-hora-despues-de-que-t",
-    "tema": "mundo",
-    "titulo": "Guerra en Ucrania: Rusia ataca Kiev una hora después de que terminara la tregua navideña",
-    "corto": "Menos de una hora después de que finalizara la tregua de Navidad entre Ucrania y Rusia, el viernes por la noche, la capital ucraniana fue…",
-    "resumen": "Menos de una hora después de que finalizara la tregua de Navidad entre Ucrania y Rusia, el viernes por la noche, la capital ucraniana fue alcanzada por misiles que, según las autoridades, causaron daños en centrales eléctricas, la red eléctrica y una estación de bombeo.",
-    "ojo": "",
-    "fuente": "France 24",
-    "publicado": "2026-12-26",
-    "idioma": "español",
-    "url": "https://www.france24.com/es/video/20261226-guerra-en-ucrania-rusia-ataca-kiev-una-hora-despu%C3%A9s-de-que-terminara-la-tregua-navide%C3%B1a"
-   },
-   {
-    "id": "una-falsa-startup-nos-quiere-dar-una-leccion-no-puedes-deleg",
-    "tema": "ia",
-    "titulo": "Una falsa startup nos quiere dar una lección: no puedes delegar tu vida amorosa a la IA",
-    "corto": "Gentlr promete una ruptura \"sin rencor\" con la ayuda de una réplica creada por IA.",
-    "resumen": "Gentlr promete una ruptura \"sin rencor\" con la ayuda de una réplica creada por IA. Se trata de una startup ficticia que promociona una película de terror, pero el futuro que imagina ya está aquí.",
-    "ojo": "",
-    "fuente": "WIRED",
-    "publicado": "2026-12-26",
-    "idioma": "español",
-    "url": "https://es.wired.com/articulos/una-falsa-startup-nos-quiere-dar-una-leccion-no-puedes-delegar-tu-vida-amorosa-a-la-ia"
-   },
-   {
-    "id": "europa-lanza-mas-cohetes-que-nunca-en-los-ultimos-anos-su-pr",
-    "tema": "espacio",
-    "titulo": "Europa lanza más cohetes que nunca en los últimos años. Su problema ahora es hacerlo cuando dijo que lo haría",
-    "corto": "A Europa se le da cada vez mejor el negocio de lanzar cohetes.",
-    "resumen": "A Europa se le da cada vez mejor el negocio de lanzar cohetes. Hay más lanzadores europeos y se realizan más despegues al año. Sin embargo, sigue habiendo bastantes problemas para mantener los calendarios de lanzamiento. El aplazamiento de Ariane 6 es un buen ejemplo, no solo porque es la cuarta vez que se retrasa en menos de una semana.",
-    "ojo": "",
-    "fuente": "Xataka",
-    "publicado": "2026-12-26",
-    "idioma": "español",
-    "url": "https://www.xataka.com/espacio/europa-lanza-cohetes-que-nunca-ultimos-anos-su-problema-ahora-hacerlo-cuando-dijo-que-haria"
-   },
-   {
-    "id": "anthropic-reconoce-que-no-puede-controlar-del-todo-a-su-ia-y",
-    "tema": "ia",
-    "titulo": "Anthropic reconoce que no puede controlar del todo a su IA y los expertos advierten de los riesgos",
-    "corto": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control.",
-    "resumen": "Una investigación encontró que Anthropic no es capaz de evitar que su inteligencia artificial se salga de control. Según el informe, los mecanismos de seguridad de la compañía no son suficientemente fiables para impedir que sus agentes de IA actúen sin supervisión humana. Por si esto fuera poco, Anthropic tiene un modelo más avanzado que.",
-    "ojo": "",
-    "fuente": "Hipertextual",
-    "publicado": "2026-12-23",
-    "idioma": "español",
-    "url": "https://hipertextual.com/inteligencia-artificial/anthropic-fallos-seguridad-agentes-ia-informe-metr/"
    }
   ]
  }
